@@ -173,7 +173,6 @@
 .quick-card {
     padding: 1.4rem 1rem;
     text-align: center;
-    border-bottom: 4px solid var(--gold);
 }
 
 .quick-icon {
