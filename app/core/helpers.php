@@ -1,6 +1,7 @@
 <?php
 function e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 function url(string $path = '/'): string { return BASE_URL . $path; }
+function asset_url(string $path): string { return ASSET_URL . '/' . ltrim($path, '/'); }
 function site(string $key = null) {
     static $c; $c ??= require APP_PATH . '/config/site.php';
     return $key === null ? $c : ($c[$key] ?? null);
@@ -8,7 +9,7 @@ function site(string $key = null) {
 function asset_file(string $key): ?string {
     static $m; $m ??= require APP_PATH . '/config/assets.php';
     $f = $m[$key] ?? null;
-    return ($f && is_file(PUBLIC_PATH . '/assets/img/' . $f)) ? BASE_URL . '/assets/img/' . $f : null;
+    return ($f && is_file(PUBLIC_PATH . '/assets/img/' . $f)) ? asset_url('img/' . $f) : null;
 }
 // Renders the real image if it exists, otherwise a labelled placeholder.
 function img(string $key, string $alt, string $class = '', string $label = ''): string {
