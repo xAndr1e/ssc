@@ -5,6 +5,7 @@ return [
     'logo'         => 'bcp-logo.png',
     'seal'         => 'ssc-seal.png',
     'hero'         => 'landing-image.jpg',
+    'campus'       => 'landing-image.jpg', // login page background
     'officer'      => 'officer-placeholder.png',
     'organization' => 'organization-placeholder.png',
     'announcement' => 'announcement-placeholder.jpg',

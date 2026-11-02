@@ -1,4 +1,5 @@
 /* ===== Landing page specific ===== */
+
 .site-header {
     background: var(--surface);
     box-shadow: var(--shadow);
@@ -80,6 +81,7 @@
 }
 
 /* Hero */
+
 .hero {
     position: relative;
     min-height: 460px;
@@ -155,6 +157,7 @@
 }
 
 /* Quick access */
+
 .quick-access {
     margin-top: -3rem;
     position: relative;
@@ -201,6 +204,7 @@
 }
 
 /* Announcements + events */
+
 .home-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -283,6 +287,7 @@
 }
 
 /* Footer */
+
 .site-footer {
     background: var(--navy);
     color: var(--color3);
@@ -377,6 +382,7 @@
 }
 
 /* Responsive */
+
 @media (max-width: 1024px) {
     .quick-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -389,6 +395,7 @@
     .nav-menu {
         gap: .9rem;
     }
+
 }
 
 @media (max-width: 860px) {
@@ -417,6 +424,7 @@
     .nav-menu .btn {
         width: 100%;
     }
+
 }
 
 @media (max-width: 640px) {
@@ -439,4 +447,5 @@
     .brand-text small:last-child {
         display: none;
     }
+
 }

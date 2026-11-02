@@ -1,0 +1,586 @@
+/* ===== SSC login page (prefix: ssc-login-). Needs variables.css + components.css ===== */
+
+.ssc-login-body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+}
+
+.ssc-login-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+}
+
+.ssc-login-main--single {
+    grid-template-columns: 1fr;
+}
+
+/* Left: branding */
+
+.ssc-login-brand {
+    position: relative;
+    overflow: hidden;
+    color: var(--color3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.25rem clamp(1.5rem, 5vw, 4rem);
+    isolation: isolate;
+    background-color: var(--navy-deep);
+    background-image: var(--ssc-login-bg, none), linear-gradient(135deg, var(--navy-deep), var(--navy));
+    background-size: cover;
+    background-position: center;
+}
+
+.ssc-login-brand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg, rgba(32,0,130,.93) 0%, rgba(2,7,138,.82) 60%, rgba(32,0,130,.9) 100%);
+}
+
+.ssc-login-shape {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ssc-login-shape--gold {
+    width: 340px;
+    height: 340px;
+    right: -120px;
+    top: 30%;
+    border: 3px solid var(--gold);
+    opacity: .35;
+    transform: rotate(45deg);
+}
+
+.ssc-login-shape--purple {
+    width: 420px;
+    height: 420px;
+    left: -180px;
+    bottom: -150px;
+    background: var(--color7);
+    opacity: .3;
+    transform: rotate(45deg);
+}
+
+.ssc-login-brandbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ssc-login-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    font-size: .6rem;
+    color: var(--color3);
+    flex: none;
+}
+
+.ssc-login-divider {
+    width: 2px;
+    align-self: stretch;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+.ssc-login-org {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    font-size: .85rem;
+}
+
+.ssc-login-org strong {
+    font-size: 1.05rem;
+    letter-spacing: .04em;
+}
+
+.ssc-login-welcome h1 {
+    color: var(--color3);
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 800;
+}
+
+.ssc-login-welcome h1 span {
+    color: var(--gold);
+}
+
+.ssc-login-slogan {
+    position: relative;
+    margin: 1rem 0 0;
+    padding-bottom: 1rem;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.ssc-login-slogan::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 90px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--gold);
+}
+
+.ssc-login-values {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    flex-wrap: wrap;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.ssc-login-values li {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.ssc-login-values .icon {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+}
+
+/* Right: login card */
+
+.ssc-login-panel {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+    overflow: hidden;
+    background: var(--surface-alt);
+}
+
+.ssc-login-panel::before,
+.ssc-login-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ssc-login-panel::before {
+    width: 320px;
+    height: 320px;
+    top: -140px;
+    right: -120px;
+    background: var(--gold-soft);
+    opacity: .6;
+}
+
+.ssc-login-panel::after {
+    width: 260px;
+    height: 260px;
+    bottom: -110px;
+    left: -100px;
+    border: 3px solid var(--color7);
+    opacity: .2;
+}
+
+.ssc-login-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 440px);
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: var(--shadow-hover);
+    padding: 2.25rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
+    text-align: center;
+}
+
+.ssc-login-card-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    margin-bottom: .9rem;
+}
+
+.ssc-login-card-icon .icon {
+    width: 30px;
+    height: 30px;
+}
+
+.ssc-login-card h2 {
+    font-size: 1.6rem;
+}
+
+.ssc-login-sub {
+    color: var(--text-muted);
+    margin: .3rem 0 1.4rem;
+    font-size: .95rem;
+}
+
+.ssc-login-alert {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    text-align: left;
+    padding: .75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--danger);
+    background: #fdecec;
+    color: #8f1111;
+    font-size: .9rem;
+}
+
+.ssc-login-alert[hidden] {
+    display: none;
+}
+
+.ssc-login-alert .icon {
+    margin-top: .1rem;
+}
+
+.ssc-login-form {
+    text-align: left;
+    display: grid;
+    gap: 1rem;
+}
+
+.ssc-login-field label {
+    display: block;
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+    color: var(--navy);
+}
+
+.ssc-login-control {
+    position: relative;
+}
+
+.ssc-login-control > .icon {
+    position: absolute;
+    left: .95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.ssc-login-control input {
+    width: 100%;
+    height: 50px;
+    padding: 0 3rem 0 2.8rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.ssc-login-control input:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(2,7,138,.15);
+}
+
+.ssc-login-control input[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.ssc-login-err {
+    display: block;
+    min-height: 1.1rem;
+    margin-top: .25rem;
+    font-size: .8rem;
+    color: var(--danger);
+}
+
+.ssc-login-toggle {
+    position: absolute;
+    right: .35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.ssc-login-toggle:hover {
+    color: var(--navy);
+}
+
+.ssc-login-toggle:focus-visible {
+    outline: 3px solid var(--gold);
+}
+
+.ssc-login-toggle .icon {
+    position: static;
+    transform: none;
+}
+
+.ssc-login-eye-off,
+.ssc-login-toggle.is-visible .ssc-login-eye {
+    display: none;
+}
+
+.ssc-login-toggle.is-visible .ssc-login-eye-off {
+    display: inline-flex;
+}
+
+.ssc-login-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    font-size: .88rem;
+}
+
+.ssc-login-check {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.ssc-login-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--navy);
+}
+
+.ssc-login-check input:disabled {
+    cursor: not-allowed;
+}
+
+.ssc-login-row a {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.ssc-login-row a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+.ssc-login-submit,
+.ssc-login-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    width: 100%;
+    min-height: 50px;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.ssc-login-submit {
+    background: var(--navy);
+    color: var(--color3);
+    border: 0;
+}
+
+.ssc-login-submit:hover {
+    background: var(--navy-deep);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.ssc-login-submit:focus-visible,
+.ssc-login-back:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.ssc-login-submit.is-loading {
+    pointer-events: none;
+    opacity: .85;
+}
+
+.ssc-login-submit.is-loading .icon {
+    display: none;
+}
+
+.ssc-login-submit.is-loading::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: ssc-login-spin .7s linear infinite;
+}
+
+@keyframes ssc-login-spin {
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+.ssc-login-or {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.25rem 0;
+    color: var(--text-muted);
+    font-size: .85rem;
+}
+
+.ssc-login-or::before,
+.ssc-login-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.ssc-login-back {
+    background: var(--surface);
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+}
+
+.ssc-login-back:hover {
+    background: var(--gold-soft);
+}
+
+/* Footer */
+
+.ssc-login-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem clamp(1rem, 4vw, 3rem);
+    background: var(--navy);
+    color: var(--color3);
+    border-top: 3px solid var(--gold);
+    font-size: .82rem;
+}
+
+.ssc-login-footer p {
+    margin: 0;
+}
+
+.ssc-login-social {
+    display: flex;
+    gap: .5rem;
+}
+
+.ssc-login-social a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    transition: background .2s, color .2s;
+}
+
+.ssc-login-social a:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .ssc-login-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ssc-login-brand {
+        padding: 2rem 1.75rem;
+    }
+
+    .ssc-login-values {
+        flex-direction: column;
+        gap: .9rem;
+    }
+
+    .ssc-login-shape--gold {
+        display: none;
+    }
+
+}
+
+/* Mobile: stack, simplify branding */
+
+@media (max-width: 760px) {
+    .ssc-login-main {
+        grid-template-columns: 1fr;
+    }
+
+    .ssc-login-brand {
+        gap: 1.25rem;
+        padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .ssc-login-shape,
+    .ssc-login-values {
+        display: none;
+    }
+
+    .ssc-login-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .ssc-login-welcome h1 {
+        font-size: 2.4rem;
+    }
+
+    .ssc-login-panel {
+        padding: 0 1rem 2rem;
+    }
+
+    .ssc-login-card {
+        margin-top: -1.5rem;
+    }
+
+    .ssc-login-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ssc-login-submit,
+    .ssc-login-submit::after {
+        transition: none;
+        animation: none;
+    }
+
+}

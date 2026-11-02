@@ -1,4 +1,5 @@
 /* ===== Reusable components - copy with variables.css ===== */
+
 *,
 *::before,
 *::after {
@@ -72,6 +73,7 @@ h3 {
 }
 
 /* Buttons */
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -114,6 +116,7 @@ h3 {
 }
 
 /* Card */
+
 .card {
     background: var(--surface);
     border: 1px solid rgba(0,0,0,.07);
@@ -129,6 +132,7 @@ h3 {
 }
 
 /* Section heading + links */
+
 .section {
     padding: 3rem 0;
 }
@@ -180,6 +184,7 @@ h3 {
 }
 
 /* Image placeholder: replaced automatically by img() when a real file exists */
+
 .ph {
     display: grid;
     place-items: center;
