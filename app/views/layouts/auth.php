@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="<?= url('/assets/css/variables.css') ?>">
   <link rel="stylesheet" href="<?= url('/assets/css/components.css') ?>">
   <link rel="stylesheet" href="<?= url('/assets/css/login.css') ?>">
+  <link rel="icon" href="<?= url('/assets/img/bcp-logo.png') ?>" type="image/png">
 </head>
 <body class="ssc-login-body">
   <?= $content ?>
