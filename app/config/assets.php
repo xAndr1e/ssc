@@ -2,9 +2,9 @@
 // Central asset map. Drop real files into public/assets/img/ using these
 // names; the page switches from placeholder to image automatically.
 return [
-    'logo'         => 'ssc-logo.png',
+    'logo'         => 'bcp-logo.png',
     'seal'         => 'ssc-seal.png',
-    'hero'         => 'school-campus.jpg',
+    'hero'         => 'landing-image.jpg',
     'officer'      => 'officer-placeholder.png',
     'organization' => 'organization-placeholder.png',
     'announcement' => 'announcement-placeholder.jpg',

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="<?= url('/assets/css/variables.css') ?>">
   <link rel="stylesheet" href="<?= url('/assets/css/components.css') ?>">
   <link rel="stylesheet" href="<?= url('/assets/css/landing.css') ?>">
+  <link rel="icon" href="<?= url('/assets/img/bcp-logo.png') ?>" type="image/x-icon">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
