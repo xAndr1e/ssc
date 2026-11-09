@@ -1,0 +1,31 @@
+:root {
+    /* Primary Colors */
+    --color1: rgba(32, 0, 130, 1);
+    --color2: #35209B;
+    --color3: #E9E5F5;
+
+    /* Background Colors */
+    --background: #F5F6FA;
+    --surface: #FFFFFF;
+
+    /* Text Colors */
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+
+    /* Borders */
+    --border-color: #E5E7EB;
+
+    /* Accent */
+    --accent: #D4AF37;
+
+    /* Status Colors */
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --danger: #DC2626;
+    --info: #2563EB;
+
+    --sidebar-width: 252px;
+    --header-height: 60px;
+}
+
