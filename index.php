@@ -39,7 +39,7 @@ $site = [
     'logo'       => 'assets/img/bcp-logo.png',
     'hero_image' => 'assets/img/campus.jpg',
     'about_image'=> 'assets/img/ssc-about.jpg',
-    'login_url'  => 'login.php',
+    'login_url'  => 'public/login.php',
     'email'      => 'ssc@bestlink.edu.ph',
     'phone'      => '(044) 000-0000',
     'address'    => 'Bulacan Campus, Bulacan, Philippines',
@@ -272,6 +272,8 @@ function brand($site, $variant = 'nav')
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="assets/bcp-logo.png" type="image/png">
+    <!-- Styles: loaded from the stylesheet already linked in your header -->
 </head>
 <body>
 

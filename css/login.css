@@ -1,0 +1,174 @@
+    :root {
+        /* Primary Colors */
+        --color1: rgba(32, 0, 130, 1);
+        --color2: #35209B;
+        --color3: #E9E5F5;
+
+        /* Background Colors */
+        --background: #F5F6FA;
+        --surface: #FFFFFF;
+
+        /* Text Colors */
+        --text-primary: #1F2937;
+        --text-secondary: #6B7280;
+        --text-muted: #9CA3AF;
+
+        /* Borders */
+        --border-color: #E5E7EB;
+
+        /* Accent */
+        --accent: #D4AF37;
+
+        /* Status Colors */
+        --success: #16A34A;
+        --warning: #F59E0B;
+        --danger: #DC2626;
+        --info: #2563EB;
+
+        --sidebar-width: 252px;
+        --header-height: 60px;
+    }
+
+
+/* ---------- Base ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--background);
+            -webkit-font-smoothing: antialiased;
+        }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        h1, h2, p { margin: 0; }
+        h1, h2 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; letter-spacing: -0.01em; }
+        .icon { flex-shrink: 0; }
+        :focus-visible { outline: 2px solid var(--color2); outline-offset: 3px; }
+
+        /* ---------- Layout ---------- */
+        .login { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
+
+        /* ---------- Brand ---------- */
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand__logo {
+            position: relative; width: 48px; height: 48px; flex-shrink: 0;
+            border-radius: 50%; background: var(--color3); overflow: hidden;
+            display: grid; place-items: center;
+        }
+        .brand__fallback { font-weight: 700; font-size: .85rem; color: var(--color1); }
+        .brand__logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--surface); }
+        .brand__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+        .brand__text strong { font-size: .92rem; color: var(--surface); }
+        .brand__text span { font-size: .82rem; color: var(--color3); }
+
+        /* ---------- Left panel ---------- */
+        .panel {
+            position: relative; isolation: isolate; overflow: hidden;
+            background: var(--color1); color: var(--surface);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+            padding: 40px 56px;
+        }
+        .panel__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+        .panel__overlay { position: absolute; inset: 0; z-index: -1; background: var(--color1); opacity: .86; }
+        .panel__body { max-width: 520px; }
+        .panel__campus { color: var(--color3); font-weight: 500; margin-bottom: 16px; }
+        .panel h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); font-weight: 700; margin-bottom: 20px; }
+        .panel__tagline { color: var(--color3); font-size: 1.1rem; max-width: 36ch; }
+        .panel__foot { color: var(--color3); font-size: .88rem; }
+
+        /* ---------- Form side ---------- */
+        .form-side { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 24px; }
+        .form-wrap { width: 100%; max-width: 440px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px;
+            font-weight: 600; font-size: .94rem; color: var(--text-secondary); transition: color .2s;
+        }
+        .back-link:hover { color: var(--color1); }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px var(--border-color);
+            padding: 40px 36px;
+        }
+        .card h2 { font-size: 2rem; color: var(--color1); margin-bottom: 8px; }
+        .card__sub { color: var(--text-secondary); margin-bottom: 28px; }
+
+        /* ---------- Alert ---------- */
+        .alert {
+            display: flex; gap: 10px; align-items: flex-start;
+            padding: 12px 14px; margin-bottom: 20px;
+            background: var(--surface); color: var(--danger);
+            border: 1px solid var(--danger); border-radius: 10px;
+            font-size: .94rem; font-weight: 500;
+        }
+        .alert .icon { margin-top: 2px; }
+
+        /* ---------- Fields ---------- */
+        .field { margin-bottom: 20px; }
+        .field label { display: block; margin-bottom: 8px; font-weight: 600; font-size: .94rem; }
+        .field__control { position: relative; }
+        .field__icon {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            display: flex; color: var(--text-muted); pointer-events: none;
+        }
+        .field input {
+            width: 100%; padding: 13px 14px 13px 44px;
+            font: inherit; color: var(--text-primary);
+            background: var(--surface);
+            border: 1px solid var(--border-color); border-radius: 10px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .field input::placeholder { color: var(--text-muted); }
+        .field input:focus { outline: none; border-color: var(--color2); box-shadow: 0 0 0 3px var(--color3); }
+        .field input[type="password"], .field input.has-toggle { padding-right: 48px; }
+        .field__toggle {
+            position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+            display: grid; place-items: center; width: 38px; height: 38px;
+            background: none; border: 0; border-radius: 8px; color: var(--text-secondary); cursor: pointer;
+        }
+        .field__toggle:hover { background: var(--color3); color: var(--color1); }
+        .field__toggle .eye-off { display: none; }
+        .field__toggle.is-visible .eye-on { display: none; }
+        .field__toggle.is-visible .eye-off { display: block; }
+
+        .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .check { display: inline-flex; align-items: center; gap: 10px; font-size: .94rem; color: var(--text-secondary); cursor: pointer; }
+        .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--color2); cursor: pointer; }
+        .text-link { font-weight: 600; font-size: .94rem; color: var(--color2); transition: color .2s; }
+        .text-link:hover { color: var(--color1); text-decoration: underline; text-underline-offset: 4px; }
+
+        /* ---------- Button ---------- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; width: 100%;
+            padding: 14px 24px; border: 0; border-radius: 10px;
+            font: inherit; font-weight: 600; cursor: pointer;
+            background: var(--color1); color: var(--surface);
+            transition: background-color .2s;
+        }
+        .btn:hover { background: var(--color2); }
+
+        .help { margin-top: 24px; text-align: center; font-size: .9rem; color: var(--text-secondary); }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 960px) {
+            .login { grid-template-columns: 1fr; }
+            .panel { padding: 28px 24px; gap: 0; }
+            .panel__body, .panel__foot { display: none; }
+            .form-side { justify-content: flex-start; padding: 32px 20px 48px; }
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 28px 22px; }
+            .card h2 { font-size: 1.7rem; }
+            .brand__text strong { font-size: .8rem; }
+            .brand__text span { font-size: .74rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
