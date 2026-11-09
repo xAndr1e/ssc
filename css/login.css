@@ -1,174 +1,440 @@
-    :root {
-        /* Primary Colors */
-        --color1: rgba(32, 0, 130, 1);
-        --color2: #35209B;
-        --color3: #E9E5F5;
+/*
+ * SSC Login Page  (public/login.php)
+ * Every class is prefixed with "lgn-" and the page sits inside <div class="lgn">,
+ * so nothing here collides with other stylesheets in the project.
+ * Colors come only from the project's existing :root variables
+ * (--color1, --color2, --color3, --background, --surface, --text-*, --border-color, --danger).
+ */
 
-        /* Background Colors */
-        --background: #F5F6FA;
-        --surface: #FFFFFF;
+/* ---------- Page wrapper (two-column layout) ---------- */
+.lgn {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--background);
+    -webkit-font-smoothing: antialiased;
+}
+.lgn,
+.lgn *,
+.lgn *::before,
 
-        /* Text Colors */
-        --text-primary: #1F2937;
-        --text-secondary: #6B7280;
-        --text-muted: #9CA3AF;
+.lgn *::after {
+    box-sizing: border-box;
+}
 
-        /* Borders */
-        --border-color: #E5E7EB;
+.lgn img {
+    display: block;
+    max-width: 100%;
+}
 
-        /* Accent */
-        --accent: #D4AF37;
+.lgn :focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 3px;
+}
 
-        /* Status Colors */
-        --success: #16A34A;
-        --warning: #F59E0B;
-        --danger: #DC2626;
-        --info: #2563EB;
+/* Anchors used as components */
+.lgn-brand,
+.lgn-back,
 
-        --sidebar-width: 252px;
-        --header-height: 60px;
+.lgn-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.lgn-icon {
+    flex-shrink: 0;
+}
+
+/* ---------- Brand ---------- */
+.lgn-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lgn-brand__logo {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color3);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.lgn-brand__fallback {
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--color1);
+}
+
+.lgn-brand__logo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--surface);
+}
+
+.lgn-brand__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.lgn-brand__name {
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--surface);
+}
+
+.lgn-brand__org {
+    font-size: .82rem;
+    color: var(--color3);
+}
+
+/* ---------- Branding panel ---------- */
+.lgn-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 40px 56px;
+    background: var(--color1);
+    color: var(--surface);
+}
+
+.lgn-panel__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lgn-panel__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color1);
+    opacity: .86;
+}
+
+.lgn-panel__body {
+    max-width: 520px;
+}
+
+.lgn-panel__campus {
+    margin: 0 0 16px;
+    font-weight: 500;
+    color: var(--color3);
+}
+
+.lgn-panel__title {
+    margin: 0 0 20px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.lgn-panel__tagline {
+    margin: 0;
+    max-width: 36ch;
+    font-size: 1.1rem;
+    color: var(--color3);
+}
+
+.lgn-panel__foot {
+    margin: 0;
+    font-size: .88rem;
+    color: var(--color3);
+}
+
+/* ---------- Form side ---------- */
+.lgn-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+}
+
+.lgn-wrap {
+    width: 100%;
+    max-width: 440px;
+}
+
+.lgn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    font-weight: 600;
+    font-size: .94rem;
+    color: var(--text-secondary);
+    transition: color .2s;
+}
+
+.lgn-back:hover {
+    color: var(--color1);
+}
+
+.lgn-card {
+    padding: 40px 36px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px var(--border-color);
+}
+
+.lgn-card__title {
+    margin: 0 0 8px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color1);
+}
+
+.lgn-card__sub {
+    margin: 0 0 28px;
+    color: var(--text-secondary);
+}
+
+/* ---------- Alert ---------- */
+.lgn-alert {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    background: var(--surface);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 10px;
+    font-size: .94rem;
+    font-weight: 500;
+}
+
+.lgn-alert .lgn-icon {
+    margin-top: 2px;
+}
+
+/* ---------- Fields ---------- */
+.lgn-field {
+    margin-bottom: 20px;
+}
+
+.lgn-field__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: .94rem;
+    font-weight: 600;
+}
+
+.lgn-field__control {
+    position: relative;
+}
+
+.lgn-field__icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.lgn-field__input {
+    width: 100%;
+    padding: 13px 14px 13px 44px;
+    font: inherit;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.lgn-field__input::placeholder {
+    color: var(--text-muted);
+}
+
+.lgn-field__input:focus {
+    outline: none;
+    border-color: var(--color2);
+    box-shadow: 0 0 0 3px var(--color3);
+}
+
+.lgn-field__input--toggle {
+    padding-right: 48px;
+}
+
+.lgn-field__toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.lgn-field__toggle:hover {
+    background: var(--color3);
+    color: var(--color1);
+}
+
+.lgn-field__eye-off {
+    display: none;
+}
+
+.lgn-field__toggle--visible .lgn-field__eye-on {
+    display: none;
+}
+
+.lgn-field__toggle--visible .lgn-field__eye-off {
+    display: block;
+}
+
+.lgn-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.lgn-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .94rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.lgn-check__box {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color2);
+    cursor: pointer;
+}
+
+.lgn-link {
+    font-size: .94rem;
+    font-weight: 600;
+    color: var(--color2);
+    transition: color .2s;
+}
+
+.lgn-link:hover {
+    color: var(--color1);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Button ---------- */
+.lgn-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--color1);
+    color: var(--surface);
+    transition: background-color .2s;
+}
+
+.lgn-btn:hover {
+    background: var(--color2);
+}
+
+.lgn-help {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+
+    .lgn {
+        grid-template-columns: 1fr;
     }
 
+    .lgn-panel {
+        padding: 28px 24px;
+        gap: 0;
+    }
+    .lgn-panel__body,
 
-/* ---------- Base ---------- */
-        *, *::before, *::after { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            font-size: 1rem;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--background);
-            -webkit-font-smoothing: antialiased;
-        }
-        img { display: block; max-width: 100%; }
-        a { color: inherit; text-decoration: none; }
-        h1, h2, p { margin: 0; }
-        h1, h2 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; letter-spacing: -0.01em; }
-        .icon { flex-shrink: 0; }
-        :focus-visible { outline: 2px solid var(--color2); outline-offset: 3px; }
+    .lgn-panel__foot {
+        display: none;
+    }
 
-        /* ---------- Layout ---------- */
-        .login { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
+    .lgn-side {
+        justify-content: flex-start;
+        padding: 32px 20px 48px;
+    }
+}
 
-        /* ---------- Brand ---------- */
-        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .brand__logo {
-            position: relative; width: 48px; height: 48px; flex-shrink: 0;
-            border-radius: 50%; background: var(--color3); overflow: hidden;
-            display: grid; place-items: center;
-        }
-        .brand__fallback { font-weight: 700; font-size: .85rem; color: var(--color1); }
-        .brand__logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--surface); }
-        .brand__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-        .brand__text strong { font-size: .92rem; color: var(--surface); }
-        .brand__text span { font-size: .82rem; color: var(--color3); }
+@media (max-width: 480px) {
 
-        /* ---------- Left panel ---------- */
-        .panel {
-            position: relative; isolation: isolate; overflow: hidden;
-            background: var(--color1); color: var(--surface);
-            display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
-            padding: 40px 56px;
-        }
-        .panel__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-        .panel__overlay { position: absolute; inset: 0; z-index: -1; background: var(--color1); opacity: .86; }
-        .panel__body { max-width: 520px; }
-        .panel__campus { color: var(--color3); font-weight: 500; margin-bottom: 16px; }
-        .panel h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); font-weight: 700; margin-bottom: 20px; }
-        .panel__tagline { color: var(--color3); font-size: 1.1rem; max-width: 36ch; }
-        .panel__foot { color: var(--color3); font-size: .88rem; }
+    .lgn-card {
+        padding: 28px 22px;
+    }
 
-        /* ---------- Form side ---------- */
-        .form-side { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 24px; }
-        .form-wrap { width: 100%; max-width: 440px; }
-        .back-link {
-            display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px;
-            font-weight: 600; font-size: .94rem; color: var(--text-secondary); transition: color .2s;
-        }
-        .back-link:hover { color: var(--color1); }
+    .lgn-card__title {
+        font-size: 1.7rem;
+    }
 
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            box-shadow: 0 2px 10px var(--border-color);
-            padding: 40px 36px;
-        }
-        .card h2 { font-size: 2rem; color: var(--color1); margin-bottom: 8px; }
-        .card__sub { color: var(--text-secondary); margin-bottom: 28px; }
+    .lgn-brand__name {
+        font-size: .8rem;
+    }
 
-        /* ---------- Alert ---------- */
-        .alert {
-            display: flex; gap: 10px; align-items: flex-start;
-            padding: 12px 14px; margin-bottom: 20px;
-            background: var(--surface); color: var(--danger);
-            border: 1px solid var(--danger); border-radius: 10px;
-            font-size: .94rem; font-weight: 500;
-        }
-        .alert .icon { margin-top: 2px; }
+    .lgn-brand__org {
+        font-size: .74rem;
+    }
+}
 
-        /* ---------- Fields ---------- */
-        .field { margin-bottom: 20px; }
-        .field label { display: block; margin-bottom: 8px; font-weight: 600; font-size: .94rem; }
-        .field__control { position: relative; }
-        .field__icon {
-            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-            display: flex; color: var(--text-muted); pointer-events: none;
-        }
-        .field input {
-            width: 100%; padding: 13px 14px 13px 44px;
-            font: inherit; color: var(--text-primary);
-            background: var(--surface);
-            border: 1px solid var(--border-color); border-radius: 10px;
-            transition: border-color .2s, box-shadow .2s;
-        }
-        .field input::placeholder { color: var(--text-muted); }
-        .field input:focus { outline: none; border-color: var(--color2); box-shadow: 0 0 0 3px var(--color3); }
-        .field input[type="password"], .field input.has-toggle { padding-right: 48px; }
-        .field__toggle {
-            position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-            display: grid; place-items: center; width: 38px; height: 38px;
-            background: none; border: 0; border-radius: 8px; color: var(--text-secondary); cursor: pointer;
-        }
-        .field__toggle:hover { background: var(--color3); color: var(--color1); }
-        .field__toggle .eye-off { display: none; }
-        .field__toggle.is-visible .eye-on { display: none; }
-        .field__toggle.is-visible .eye-off { display: block; }
+@media (prefers-reduced-motion: reduce) {
+    .lgn *,
+    .lgn *::before,
 
-        .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-        .check { display: inline-flex; align-items: center; gap: 10px; font-size: .94rem; color: var(--text-secondary); cursor: pointer; }
-        .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--color2); cursor: pointer; }
-        .text-link { font-weight: 600; font-size: .94rem; color: var(--color2); transition: color .2s; }
-        .text-link:hover { color: var(--color1); text-decoration: underline; text-underline-offset: 4px; }
-
-        /* ---------- Button ---------- */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; width: 100%;
-            padding: 14px 24px; border: 0; border-radius: 10px;
-            font: inherit; font-weight: 600; cursor: pointer;
-            background: var(--color1); color: var(--surface);
-            transition: background-color .2s;
-        }
-        .btn:hover { background: var(--color2); }
-
-        .help { margin-top: 24px; text-align: center; font-size: .9rem; color: var(--text-secondary); }
-
-        /* ---------- Responsive ---------- */
-        @media (max-width: 960px) {
-            .login { grid-template-columns: 1fr; }
-            .panel { padding: 28px 24px; gap: 0; }
-            .panel__body, .panel__foot { display: none; }
-            .form-side { justify-content: flex-start; padding: 32px 20px 48px; }
-        }
-
-        @media (max-width: 480px) {
-            .card { padding: 28px 22px; }
-            .card h2 { font-size: 1.7rem; }
-            .brand__text strong { font-size: .8rem; }
-            .brand__text span { font-size: .74rem; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * { transition: none !important; }
-        }
+    .lgn *::after {
+        transition: none !important;
+    }
+}
