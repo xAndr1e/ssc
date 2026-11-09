@@ -7,6 +7,15 @@
  */
 
 /* ---------- Page wrapper ---------- */
+html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
 .lp {
     font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 1rem;
