@@ -222,6 +222,6 @@ function lgn_field($id, $label, $type, $icon, $attrs = '', $value = '', $with_to
     </main>
 </div>
 
-<script src="../js/login.js" defer></script>
+<script src="../js/script.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/auth/session.php';
-require_once __DIR__ . '/models/User.php';
+require_once __DIR__ . '/../auth/session.php';
+require_once __DIR__ . '/../models/User.php';
 
 /**
  * Handles the SSC login form and logout.
@@ -17,7 +17,7 @@ class LoginController
     public function __construct(
         User $users,
         string $dashboardUrl = '../views/dashboard.php',
-        string $loginUrl = 'login.php'
+        string $loginUrl = '../public/login.php'
     ) {
         $this->users        = $users;
         $this->dashboardUrl = $dashboardUrl;

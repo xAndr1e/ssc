@@ -1,0 +1,257 @@
+/* ==========================================================
+   css/sidebar.css   (prefix: ssc-sidebar)
+   Requires css/token.css loaded first. Colors come from tokens only.
+   ========================================================== */
+
+:root {
+    --ssc-sidebar-collapsed-width: 72px;
+    --ssc-sidebar-ease: 0.25s ease;
+}
+
+/* ---------- Shell ---------- */
+.ssc-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    background: var(--color1);
+    color: var(--surface);
+    z-index: 1000;
+    transition: width var(--ssc-sidebar-ease), transform var(--ssc-sidebar-ease);
+}
+
+/* ---------- Brand ---------- */
+.ssc-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--header-height);
+    padding: 0 20px;
+    flex-shrink: 0;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.ssc-sidebar__logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.ssc-sidebar__brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.ssc-sidebar__brand-text strong { font-size: 0.875rem; font-weight: 600; }
+.ssc-sidebar__brand-text small  { font-size: 0.7rem; color: var(--color3); }
+
+/* ---------- Navigation ---------- */
+.ssc-sidebar__nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color2) transparent;
+}
+
+.ssc-sidebar__section + .ssc-sidebar__section { margin-top: 16px; }
+
+.ssc-sidebar__section-label {
+    margin: 0 0 6px;
+    padding: 0 12px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color3);
+    opacity: 0.7;
+    white-space: nowrap;
+}
+
+.ssc-sidebar__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ssc-sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--color3);
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background var(--ssc-sidebar-ease), color var(--ssc-sidebar-ease);
+}
+
+.ssc-sidebar__link:hover,
+.ssc-sidebar__link:focus-visible {
+    background: var(--color2);
+    color: var(--surface);
+    outline: none;
+}
+
+.ssc-sidebar__link.is-active {
+    background: var(--surface);
+    color: var(--color1);
+    font-weight: 600;
+}
+
+.ssc-sidebar__icon {
+    width: 20px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* ---------- Footer / user ---------- */
+.ssc-sidebar__footer {
+    flex-shrink: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ssc-sidebar__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--color2);
+    overflow: hidden;
+}
+
+.ssc-sidebar__avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color3);
+    color: var(--color1);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.ssc-sidebar__user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.ssc-sidebar__user-info strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ssc-sidebar__role { font-size: 0.7rem; color: var(--color3); }
+
+.ssc-sidebar__logout:hover,
+.ssc-sidebar__logout:focus-visible {
+    background: var(--danger);
+    color: var(--surface);
+}
+
+/* ---------- Layout helper: wrap page content in .ssc-main ---------- */
+.ssc-main {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text-primary);
+    transition: margin-left var(--ssc-sidebar-ease);
+}
+
+/* ---------- Collapsed (desktop, icon-only) ---------- */
+html.ssc-sidebar-collapsed .ssc-sidebar { width: var(--ssc-sidebar-collapsed-width); }
+html.ssc-sidebar-collapsed .ssc-main    { margin-left: var(--ssc-sidebar-collapsed-width); }
+
+html.ssc-sidebar-collapsed .ssc-sidebar__brand      { padding: 0; justify-content: center; }
+html.ssc-sidebar-collapsed .ssc-sidebar__brand-text,
+html.ssc-sidebar-collapsed .ssc-sidebar__text,
+html.ssc-sidebar-collapsed .ssc-sidebar__user-info  { display: none; }
+
+html.ssc-sidebar-collapsed .ssc-sidebar__section-label {
+    height: 1px;
+    margin: 0 12px 8px;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+    background: var(--color2);
+    opacity: 1;
+}
+
+html.ssc-sidebar-collapsed .ssc-sidebar__link { justify-content: center; padding: 0; }
+html.ssc-sidebar-collapsed .ssc-sidebar__user { justify-content: center; padding: 8px 0; }
+
+/* ---------- Tooltip (collapsed mode; positioned by sidebar.js) ---------- */
+.ssc-sidebar-tooltip {
+    position: fixed;
+    z-index: 1100;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--text-primary);
+    color: var(--surface);
+    font-size: 0.78rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.ssc-sidebar-tooltip[hidden] { display: none; }
+
+/* ---------- Overlay (mobile) ---------- */
+.ssc-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+.ssc-sidebar-overlay[hidden] { display: none; }
+
+/* ---------- Mobile / tablet: off-canvas ---------- */
+@media (max-width: 991px) {
+    .ssc-sidebar { transform: translateX(-100%); width: var(--sidebar-width); }
+    html.ssc-sidebar-open .ssc-sidebar { transform: translateX(0); }
+
+    .ssc-main,
+    html.ssc-sidebar-collapsed .ssc-main { margin-left: 0; }
+
+    /* collapsed state never applies on mobile */
+    html.ssc-sidebar-collapsed .ssc-sidebar { width: var(--sidebar-width); }
+    html.ssc-sidebar-collapsed .ssc-sidebar__brand-text,
+    html.ssc-sidebar-collapsed .ssc-sidebar__text,
+    html.ssc-sidebar-collapsed .ssc-sidebar__user-info { display: revert; }
+    html.ssc-sidebar-collapsed .ssc-sidebar__brand { padding: 0 20px; justify-content: flex-start; }
+    html.ssc-sidebar-collapsed .ssc-sidebar__link  { justify-content: flex-start; padding: 0 12px; }
+    html.ssc-sidebar-collapsed .ssc-sidebar__user  { justify-content: flex-start; padding: 8px 12px; }
+    html.ssc-sidebar-collapsed .ssc-sidebar__section-label {
+        height: auto; margin: 0 0 6px; padding: 0 12px;
+        font-size: 0.68rem; background: none; opacity: 0.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ssc-sidebar, .ssc-main, .ssc-sidebar__link { transition: none; }
+}

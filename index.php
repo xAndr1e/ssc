@@ -311,7 +311,7 @@
         </div>
     </footer>
 
-    <script src="js/landing.js" defer></script>
+    <script src="js/script.js" defer></script>
 </div>
 </body>
 </html>

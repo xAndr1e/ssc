@@ -1,0 +1,90 @@
+/* ==========================================================
+   css/layout.css   (prefix: ssc-)  -  shell: reset, topbar, content
+   Requires css/token.css. Colors come from tokens only.
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+/* ---------- Topbar ---------- */
+.ssc-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ssc-topbar__burger {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ssc-topbar__burger:hover,
+.ssc-topbar__burger:focus-visible {
+    background: var(--color3);
+    color: var(--color1);
+    outline: none;
+}
+
+.ssc-topbar__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ---------- Content area (where fragments render) ---------- */
+.ssc-content { padding: 24px; }
+
+/* ---------- Shared bits used by fragments ---------- */
+.ssc-card {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.ssc-card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--text-primary); }
+.ssc-card p  { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+
+.ssc-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.ssc-empty {
+    max-width: 420px;
+    margin: 64px auto;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.ssc-empty i  { font-size: 2.5rem; color: var(--text-muted); }
+.ssc-empty h2 { margin: 16px 0 8px; color: var(--text-primary); }
+
+@media (max-width: 991px) {
+    .ssc-topbar  { padding: 0 16px; }
+    .ssc-content { padding: 16px; }
+}
