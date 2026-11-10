@@ -824,3 +824,51 @@ html::-webkit-scrollbar {
         transition: none !important;
     }
 }
+
+/* Font Awesome icons (sized with font-size, not width/height) */
+.lp-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.lp-nav__toggle .lp-icon          { font-size: 26px; }
+.lp-quick__icon .lp-icon          { font-size: 26px; }
+.lp-media__ph .lp-icon            { font-size: 32px; }
+.lp-social .lp-icon               { font-size: 20px; }
+.lp-meta__item .lp-icon           { font-size: 18px; }
+.lp-footer__contact-item .lp-icon { font-size: 20px; width: 20px; text-align: center; }
+
+/* ---------- Empty state (officers / announcements / events) ----------
+   Add to css/style.css, e.g. just above the "Responsive" section. */
+.lp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 48px 24px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.lp-section--alt .lp-empty {
+    background: var(--background);
+}
+
+.lp-empty__icon {
+    font-size: 34px;
+    color: var(--text-muted);
+}
+
+.lp-empty__text {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+    .lp-empty {
+        padding: 36px 18px;
+    }
+}
