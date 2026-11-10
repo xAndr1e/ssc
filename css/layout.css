@@ -55,7 +55,9 @@ body {
 }
 
 /* ---------- Content area (where fragments render) ---------- */
-.ssc-content { padding: 24px; }
+.ssc-content { padding: 24px; transition: opacity 0.15s ease; }
+.ssc-content:focus { outline: none; }
+.ssc-content.is-loading { opacity: 0.45; pointer-events: none; }
 
 /* ---------- Shared bits used by fragments ---------- */
 .ssc-card {

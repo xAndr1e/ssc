@@ -74,7 +74,7 @@ class Page
     /** Slug of the current page (used by the sidebar for the active link) */
     public function getPage(): string
     {
-        return $this->slug !== '' ? $this->slug : self::DEFAULT_PAGE;
+        return $this->slug; // '' on 403/404, so no sidebar link is highlighted
     }
 
     public function getTitle(): string
