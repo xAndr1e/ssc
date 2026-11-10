@@ -157,7 +157,6 @@ function lgn_field($id, $label, $type, $icon, $attrs = '', $value = '', $with_to
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="../assets/bcp-logo.png" type="image/png">
-    <!-- Styles: assets/css/login.css (loaded from the stylesheet already linked in your header) -->
 </head>
 <body>
 <div class="lgn">
@@ -223,18 +222,6 @@ function lgn_field($id, $label, $type, $icon, $attrs = '', $value = '', $with_to
     </main>
 </div>
 
-<script>
-    (function () {
-        document.querySelectorAll('[data-lgn-toggle]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var input = document.getElementById(btn.getAttribute('data-lgn-toggle'));
-                var show = input.type === 'password';
-                input.type = show ? 'text' : 'password';
-                btn.classList.toggle('lgn-field__toggle--visible', show);
-                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-            });
-        });
-    })();
-</script>
+<script src="../js/login.js" defer></script>
 </body>
 </html>

@@ -2,7 +2,6 @@
 
 class Database
 {
-    // Railway will provide these, otherwise they fall back to your local setup
     private $host;
     private $port;
     private $db;

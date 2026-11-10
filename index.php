@@ -267,12 +267,11 @@ function lp_brand($site, $variant = 'nav')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lp_e($site['org']) ?> | <?= lp_e($site['school']) ?> – <?= lp_e($site['campus']) ?></title>
     <meta name="description" content="Official website of the <?= lp_e($site['org']) ?> of <?= lp_e($site['school']) ?> – <?= lp_e($site['campus']) ?>.">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="../assets/bcp-logo.png" type="image/png">
+    <link rel="icon" href="assets/img/bcp-logo.png" type="image/png">
     <!-- Styles: assets/css/landing.css (loaded from the stylesheet already linked in your header) -->
 </head>
 <body>
@@ -447,44 +446,7 @@ function lp_brand($site, $variant = 'nav')
             </div>
         </div>
     </footer>
-
+    <script src="js/landing.js" defer></script>
 </div>
-
-<script>
-    (function () {
-        var root   = document.querySelector('.lp');
-        var header = document.getElementById('lp-header');
-        var toggle = document.getElementById('lp-nav-toggle');
-        var links  = document.getElementById('lp-nav-links');
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        function setOpen(open) {
-            header.classList.toggle('lp-header--open', open);
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        }
-
-        toggle.addEventListener('click', function () {
-            setOpen(!header.classList.contains('lp-header--open'));
-        });
-
-        links.addEventListener('click', function (ev) {
-            if (ev.target.closest('a')) setOpen(false);
-        });
-
-        window.addEventListener('resize', function () {
-            if (window.innerWidth > 960) setOpen(false);
-        });
-
-        /* Smooth in-page scrolling, scoped to this page only */
-        root.addEventListener('click', function (ev) {
-            var a = ev.target.closest('a[href^="#"]');
-            if (!a || a.getAttribute('href') === '#') return;
-            var target = document.querySelector(a.getAttribute('href'));
-            if (!target) return;
-            ev.preventDefault();
-            target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        });
-    })();
-</script>
 </body>
 </html>
