@@ -1,119 +1,97 @@
 <?php
-require_once __DIR__ . '/../auth/session.php';
-require_once __DIR__ . '/../models/User.php';
+declare(strict_types=1);
 
 /**
- * Handles the SSC login form and logout.
+ * Handles the POST from public/login.php.
+ * Expected form fields:  identifier (ID number or email), password, csrf_token
+ * ("username" and "email" are also accepted for the identifier field).
+ *
+ * On success: sets $_SESSION['user_id', 'officer_id', 'role', 'role_name', 'full_name', 'csrf_token']
+ *             and redirects to the portal.
+ * On failure: sets $_SESSION['login_error'] and redirects back to the login page.
  */
-class LoginController
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+    session_start();
+}
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../models/User.php';
+
+const LOGIN_PAGE  = '../public/login.php';
+const PORTAL_PAGE = '../portal.php?page=dashboard';
+const GENERIC_ERROR = 'Invalid ID number or password, or the account is locked or inactive. Ask an admin if you need help.';
+
+function backToLogin(string $message): never
 {
-    private const MAX_ATTEMPTS = 5;
-    private const LOCK_MINUTES = 15;
+    $_SESSION['login_error'] = $message;
+    header('Location: ' . LOGIN_PAGE);
+    exit;
+}
 
-    private User $users;
-    private string $dashboardUrl;
-    private string $loginUrl;
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ' . LOGIN_PAGE);
+    exit;
+}
 
-    public function __construct(
-        User $users,
-        string $dashboardUrl = '../views/dashboard.php',
-        string $loginUrl = '../public/login.php'
-    ) {
-        $this->users        = $users;
-        $this->dashboardUrl = $dashboardUrl;
-        $this->loginUrl     = $loginUrl;
-    }
+// CSRF
+$sent = (string)($_POST['csrf_token'] ?? '');
+if (empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $sent)) {
+    backToLogin('Your session expired. Reload the page and try again.');
+}
 
-    /**
-     * Call this at the top of public/login.php (after Session::start()).
-     * Returns the data the view needs: error, old_username, csrf_token.
-     */
-    public function handle(): array
-    {
-        if (Session::isLoggedIn()) {
-            $this->redirect($this->dashboardUrl);
-        }
+$identifier = trim((string)($_POST['identifier'] ?? $_POST['username'] ?? $_POST['email'] ?? ''));
+$password   = (string)($_POST['password'] ?? '');
+if ($identifier === '' || $password === '' || strlen($identifier) > 100 || strlen($password) > 1000) {
+    backToLogin('Enter your ID number and password.');
+}
 
-        $data = [
-            'error'        => Session::getFlash('error'),
-            'old_username' => '',
-        ];
+$users = new SscUser((new Database())->getConnection());
+$now = time();
 
-        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-            $data['error']        = $this->authenticate();
-            $data['old_username'] = trim((string) ($_POST['username'] ?? ''));
-        }
-
-        $data['csrf_token'] = Session::csrfToken();
-        return $data;
-    }
-
-    /**
-     * Validates credentials. Redirects on success; returns an error message on failure.
-     */
-    private function authenticate(): ?string
-    {
-        if (!Session::verifyCsrf($_POST['csrf_token'] ?? null)) {
-            return 'Your form expired. Please try again.';
-        }
-
-        $login    = trim((string) ($_POST['username'] ?? ''));
-        $password = (string) ($_POST['password'] ?? '');
-
-        if ($login === '' || $password === '') {
-            return 'Please enter your username and password.';
-        }
-
-        $generic = 'Invalid username or password.';
-        $user    = $this->users->findByLogin($login);
-
-        if ($user === null) {
-            // Spend roughly the same time as a real check so timing doesn't reveal valid usernames.
-            password_verify($password, password_hash('dummy-password', PASSWORD_DEFAULT));
-            return $generic;
-        }
-
-        if ($this->users->isLocked($user)) {
-            return 'Too many failed attempts. Please try again in a few minutes.';
-        }
-
-        if (!password_verify($password, $user['password_hash'])) {
-            $this->users->recordFailedLogin((int) $user['user_id'], self::MAX_ATTEMPTS, self::LOCK_MINUTES);
-            return $generic;
-        }
-
-        if ($user['status'] !== 'active') {
-            return 'This account is not active. Please contact the administrator.';
-        }
-
-        // Success
-        if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
-            $this->users->updatePasswordHash((int) $user['user_id'], $password);
-        }
-
-        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-        $this->users->recordSuccessfulLogin((int) $user['user_id'], $ip);
-
-        $roles = $this->users->getRoles((int) $user['user_id']);
-        Session::login($user, $roles);
-
-        $this->redirect($this->dashboardUrl);
-        return null; // unreachable
-    }
-
-    /** Logout: expects a POST with a valid csrf_token. */
-    public function logout(): void
-    {
-        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
-            && Session::verifyCsrf($_POST['csrf_token'] ?? null)) {
-            Session::logout();
-        }
-        $this->redirect($this->loginUrl);
-    }
-
-    private function redirect(string $url): void
-    {
-        header('Location: ' . $url);
-        exit;
+// Only accounts that are active and not locked can sign in.
+$usable = [];
+foreach ($users->loginCandidates($identifier) as $c) {
+    $locked = $c['locked_until'] !== null && strtotime($c['locked_until']) > $now;
+    if ($c['status'] === 'active' && !$locked && SscUser::roleKey($c['role_name']) !== '') {
+        $usable[] = $c;
     }
 }
+
+$matched = null;
+foreach ($usable as $c) {
+    if (password_verify($password, $c['password_hash'])) {
+        $matched = $c;
+        break;
+    }
+}
+
+if (!$usable) {
+    // Same work as a real check, so response time does not reveal whether the ID exists.
+    password_verify($password, '$2y$10$abcdefghijklmnopqrstuuabcdefghijklmnopqrstuvwxyz01234');
+}
+
+if (!$matched) {
+    foreach ($usable as $c) {
+        $users->recordFailure((int)$c['user_id']);
+    }
+    backToLogin(GENERIC_ERROR);
+}
+
+$newHash = password_needs_rehash($matched['password_hash'], PASSWORD_DEFAULT)
+    ? password_hash($password, PASSWORD_DEFAULT) : null;
+$users->recordSuccess((int)$matched['user_id'], $_SERVER['REMOTE_ADDR'] ?? '', $newHash);
+
+session_regenerate_id(true);
+$_SESSION = [
+    'user_id'    => (int)$matched['user_id'],
+    'officer_id' => (int)$matched['officer_id'],
+    'role'       => SscUser::roleKey($matched['role_name']),
+    'role_name'  => $matched['role_name'],
+    'full_name'  => $matched['full_name'],
+    'csrf_token' => bin2hex(random_bytes(32)),
+];
+
+header('Location: ' . PORTAL_PAGE);
+exit;
