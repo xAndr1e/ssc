@@ -6,7 +6,6 @@
  *   portal.php?page=dashboard | officers | elections | ...
  */
 require_once __DIR__ . '/auth/guard.php';          // must start the session / redirect guests
-$_SESSION['user'] ['role'] = 'superadmin';
 require_once __DIR__ . '/controllers/Page.php';
 
 $pageController = new Page();

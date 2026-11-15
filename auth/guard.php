@@ -14,7 +14,7 @@
  *     portal.php?page=dashboard&role=staff   (or admin / superadmin)
  * SET THIS TO false BEFORE DEPLOYING.
  * ------------------------------------------------------------------ */
-const SSC_DEV_PREVIEW = true;
+const SSC_DEV_PREVIEW = false;
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
@@ -25,29 +25,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (SSC_DEV_PREVIEW) {
-    $allowed = ['superadmin', 'admin', 'staff'];
-
-    if (isset($_GET['role']) && in_array($_GET['role'], $allowed, true)) {
-        $_SESSION['user'] = [
-            'id'        => 0,
-            'full_name' => 'Preview User',
-            'role'      => $_GET['role'],
-        ];
-    }
-
-    if (empty($_SESSION['user'])) {
-        $_SESSION['user'] = [
-            'id'        => 0,
-            'full_name' => 'Preview User',
-            'role'      => 'superadmin',
-        ];
-    }
-}
-
 /* ---------- Real check: must be logged in ---------- */
 if (empty($_SESSION['user']['id']) && !SSC_DEV_PREVIEW) {
     $base = defined('BASE_URL') ? rtrim(BASE_URL, '/') : '';
-    header('Location: ' . $base . '/public/login.php');
+    header('Location: ' . $base . 'public/login.php');
     exit;
 }
