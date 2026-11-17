@@ -1,10 +1,5 @@
 <?php
-/**
- * portal.php  -  the ONE shell for every logged-in page.
- * header + sidebar + topbar + footer are written once; only <main> changes.
- *
- *   portal.php?page=dashboard | officers | elections | ...
- */
+
 require_once __DIR__ . '/auth/guard.php';          // must start the session / redirect guests
 require_once __DIR__ . '/controllers/Page.php';
 

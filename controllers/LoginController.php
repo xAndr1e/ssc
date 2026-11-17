@@ -19,22 +19,21 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../models/User.php';
 
-const LOGIN_PAGE  = '../public/login.php';
-const PORTAL_PAGE = '../portal.php?page=dashboard';
+// App root URL, e.g. "/ssc" locally or "" at a domain root.
+// /ssc/controllers/LoginController.php -> /ssc
+$appRoot = rtrim(str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME'] ?? ''))), '/');
+
+define('LOGIN_PAGE',  $appRoot . '/public/login.php');
+define('PORTAL_PAGE', $appRoot . '/portal.php?page=dashboard');
 const GENERIC_ERROR = 'Invalid ID number or password, or the account is locked or inactive. Ask an admin if you need help.';
 
 function backToLogin(string $message): never
 {
+    die('LOGIN FAILED: ' . htmlspecialchars($message));   // TEMPORARY
     $_SESSION['login_error'] = $message;
     header('Location: ' . LOGIN_PAGE);
     exit;
 }
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ' . LOGIN_PAGE);
-    exit;
-}
-
 // CSRF
 $sent = (string)($_POST['csrf_token'] ?? '');
 if (empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $sent)) {

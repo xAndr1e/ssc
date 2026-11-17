@@ -1,3 +1,16 @@
+<?php
+// Must use the same cookie settings as controllers/LoginController.php,
+// otherwise the two scripts end up with different sessions.
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+    session_start();
+}
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$loginError = $_SESSION['login_error'] ?? null;
+unset($_SESSION['login_error']);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,17 +64,15 @@
                 <h2 class="lgn-card__title">Welcome back</h2>
                 <p class="lgn-card__sub">Log in to your SSC account to continue.</p>
 
-                <!--
-                    Error alert: your LoginController can render or redirect with a message here.
-                    Markup to reuse:
-                    <div class="lgn-alert" role="alert">
-                        <svg class="lgn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-                        <span>Error message</span>
-                    </div>
-                -->
+                <?php if ($loginError): ?>
+                <div class="lgn-alert" role="alert">
+                    <svg class="lgn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                    <span><?= htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8') ?></span>
+                </div>
+                <?php endif; ?>
 
-                <!-- Adjust the action to wherever your LoginController is reached. -->
                 <form method="post" action="../controllers/LoginController.php" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 
                     <!-- Student ID or email -->
                     <div class="lgn-field">
@@ -110,6 +121,6 @@
     </main>
 </div>
 
-<script src="../js/script.js" defer></script>
+<script src="../js/login.js" defer></script>
 </body>
 </html>

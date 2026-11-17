@@ -25,7 +25,7 @@ class Database
             // Local development configuration
             $this->host = "localhost";
             $this->port = "3306";
-            $this->db   = "ssc";
+            $this->db   = "bcp";
             $this->user = "root";
             $this->pass = "";
         }
