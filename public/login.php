@@ -8,8 +8,9 @@ if (session_status() === PHP_SESSION_NONE) {
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
-$loginError = $_SESSION['login_error'] ?? null;
-unset($_SESSION['login_error']);
+$loginError  = $_SESSION['login_error'] ?? null;
+$lockSeconds = (int)($_SESSION['login_lock_seconds'] ?? 0);
+unset($_SESSION['login_error'], $_SESSION['login_lock_seconds']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -67,7 +68,12 @@ unset($_SESSION['login_error']);
                 <?php if ($loginError): ?>
                 <div class="lgn-alert" role="alert">
                     <svg class="lgn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-                    <span><?= htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8') ?></span>
+                    <span>
+                        <?= htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8') ?>
+                        <?php if ($lockSeconds > 0): ?>
+                            <span class="lgn-alert__countdown" data-seconds="<?= $lockSeconds ?>">Try again in <?= sprintf('%02d:%02d', intdiv($lockSeconds, 60), $lockSeconds % 60) ?>.</span>
+                        <?php endif; ?>
+                    </span>
                 </div>
                 <?php endif; ?>
 

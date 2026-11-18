@@ -9,8 +9,8 @@ declare(strict_types=1);
  */
 class SscUser
 {
-    public const MAX_ATTEMPTS = 5;
-    public const LOCK_MINUTES = 15;
+    public const MAX_ATTEMPTS = 3;
+    public const LOCK_MINUTES = 1;
 
     private const NAME_SQL = "CASE WHEN o.student_number IS NOT NULL
         THEN CONCAT_WS(' ', a.first_name, a.surname, a.suffix)
@@ -37,8 +37,13 @@ class SscUser
 
     public function loginCandidates(string $identifier): array
     {
+        // is_locked / lock_seconds come from the DATABASE clock, so PHP and MySQL
+        // time zones can never disagree about whether an account is locked.
         $st = $this->db->prepare(
             "SELECT u.user_id, u.officer_id, u.password_hash, u.status, u.locked_until,
+                    COALESCE(u.failed_attempts, 0) AS failed_attempts,
+                    (u.locked_until IS NOT NULL AND u.locked_until > NOW()) AS is_locked,
+                    COALESCE(GREATEST(0, TIMESTAMPDIFF(SECOND, NOW(), u.locked_until)), 0) AS lock_seconds,
                     r.role_name, " . self::NAME_SQL . " AS full_name
              FROM ssc_users u
              JOIN ssc_officers o ON o.officer_id = u.officer_id
@@ -51,16 +56,39 @@ class SscUser
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function recordFailure(int $userId): void
+    /**
+     * Records one failed password. Returns the account's state AFTER this failure:
+     *   ['attempts_left' => int, 'locked' => bool, 'lock_seconds' => int]
+     */
+    public function recordFailure(int $userId): array
     {
-        // locked_until is assigned first so it sees the attempt count before this increment.
+        // SET assignments run left to right:
+        //  1. failed_attempts: restart at 1 if an old lock has expired, else +1
+        //  2. locked_until:    lock when the NEW count reaches the limit; clear an expired lock otherwise
         $st = $this->db->prepare(
             "UPDATE ssc_users
-             SET locked_until = IF(failed_attempts + 1 >= :max, DATE_ADD(NOW(), INTERVAL :mins MINUTE), locked_until),
-                 failed_attempts = failed_attempts + 1
+             SET failed_attempts = IF(locked_until IS NOT NULL AND locked_until <= NOW(), 1, COALESCE(failed_attempts, 0) + 1),
+                 locked_until    = IF(failed_attempts >= :max,
+                                      DATE_ADD(NOW(), INTERVAL :mins MINUTE),
+                                      IF(locked_until <= NOW(), NULL, locked_until))
              WHERE user_id = :id"
         );
         $st->execute([':max' => self::MAX_ATTEMPTS, ':mins' => self::LOCK_MINUTES, ':id' => $userId]);
+
+        $q = $this->db->prepare(
+            "SELECT COALESCE(failed_attempts, 0) AS failed_attempts,
+                    (locked_until IS NOT NULL AND locked_until > NOW()) AS is_locked,
+                    COALESCE(GREATEST(0, TIMESTAMPDIFF(SECOND, NOW(), locked_until)), 0) AS lock_seconds
+             FROM ssc_users WHERE user_id = :id"
+        );
+        $q->execute([':id' => $userId]);
+        $row = $q->fetch(PDO::FETCH_ASSOC) ?: ['failed_attempts' => 0, 'is_locked' => 0, 'lock_seconds' => 0];
+
+        return [
+            'attempts_left' => max(0, self::MAX_ATTEMPTS - (int)$row['failed_attempts']),
+            'locked'        => (int)$row['is_locked'] === 1,
+            'lock_seconds'  => (int)$row['lock_seconds'],
+        ];
     }
 
     public function recordSuccess(int $userId, string $ip, ?string $newHash): void

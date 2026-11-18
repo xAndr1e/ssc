@@ -73,9 +73,13 @@
     border: 1px solid var(--border-color);
     border-radius: 8px;
 }
+
+
+
 .ssc-off-page textarea {
     resize: vertical;
 }
+
 .ssc-off-page input:focus-visible,
 .ssc-off-page select:focus-visible,
 .ssc-off-page textarea:focus-visible,
