@@ -140,5 +140,4 @@
   });
 
   history.replaceState({ ssc: 1 }, '', location.href);
-  console.info('[portal-nav] ready');
 })();
