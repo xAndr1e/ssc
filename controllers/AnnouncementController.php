@@ -9,13 +9,14 @@ require_once __DIR__ . '/../models/Announcement.php';
 
 class AnnouncementController
 {
-    private const PER_PAGE = 6;
+    private const PER_PAGE = 8;
 
     /**
-     * @param array $query Typically $_GET
+     * @param array $query  Typically $_GET
+     * @param bool  $manage True for admin/staff: the table lists every status and can be filtered by it
      * @return array View data
      */
-    public function handle(array $query): array
+    public function handle(array $query, bool $manage = false): array
     {
         $data = [
             'error'       => null,
@@ -30,6 +31,7 @@ class AnnouncementController
             'categoryId'  => (isset($query['category']) && ctype_digit((string) $query['category'])) ? (int) $query['category'] : 0,
             'pageNo'      => max(1, (int) ($query['p'] ?? 1)),
             'slug'        => trim((string) ($query['slug'] ?? '')),
+            'statusTab'   => ($manage && in_array($query['status'] ?? '', ['draft', 'scheduled', 'published', 'archived'], true)) ? $query['status'] : '',
         ];
 
         try {
@@ -45,17 +47,23 @@ class AnnouncementController
             }
 
             // Featured banners only on the unfiltered landing state
-            if ($data['categoryId'] === 0 && $data['search'] === '') {
+            if ($data['categoryId'] === 0 && $data['search'] === '' && $data['statusTab'] === '') {
                 $data['featured'] = $model->getFeatured(3);
             }
 
+            $fetch = function (int $page, int $per) use ($model, $data, $manage): array {
+                return $manage
+                    ? $model->listForManage($data['statusTab'] ?: 'all', $data['search'], $data['categoryId'], $page, $per)
+                    : $model->getList($data['categoryId'], $data['search'], $page, $per);
+            };
+
             // Total first so the requested page can be clamped
-            [, $total] = $model->getList($data['categoryId'], $data['search'], 1, 1);
+            [, $total] = $fetch(1, 1);
             $data['total']      = $total;
             $data['totalPages'] = max(1, (int) ceil($total / self::PER_PAGE));
             $data['pageNo']     = min($data['pageNo'], $data['totalPages']);
 
-            [$data['latest']] = $model->getList($data['categoryId'], $data['search'], $data['pageNo'], self::PER_PAGE);
+            [$data['latest']] = $fetch($data['pageNo'], self::PER_PAGE);
         } catch (Throwable $e) {
             error_log('[SSC announcements] ' . $e->getMessage());
             $data['error'] = 'We could not load announcements right now. Please try again later.';

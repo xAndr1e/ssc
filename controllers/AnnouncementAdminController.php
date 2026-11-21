@@ -5,7 +5,7 @@
  * No HTML output. POSTs are processed by /announcement-action.php (redirects need headers).
  *
  * Roles (from $_SESSION['role'], set by LoginController / auth/guard.php):
- *   superadmin, admin : save drafts, publish, schedule, feature, edit any draft
+ *   superadmin, admin : save drafts, publish, schedule, feature, edit any announcement, archive, restore
  *   staff             : save drafts only, and edit only their own drafts
  */
 require_once __DIR__ . '/../config/database.php';
@@ -87,17 +87,16 @@ class AnnouncementAdminController
         return is_array($s) ? $s : null;
     }
 
-    /** Drafts the current user may edit (admins: all, staff: own). Fails soft to an empty list. */
-    public static function draftsForUser(): array
+    /** Display state of a row: [key, label]. */
+    public static function stateOf(array $r): array
     {
-        if (!self::canManage()) return [];
-        try {
-            $m = new Announcement((new Database())->getConnection());
-            return $m->listDrafts(self::canPublish() ? null : self::userId());
-        } catch (Throwable $e) {
-            error_log('[SSC announcements admin] drafts: ' . $e->getMessage());
-            return [];
-        }
+        $status = $r['status'] ?? 'draft';
+        if ($status === 'draft')    return ['draft', 'Draft'];
+        if ($status === 'archived') return ['archived', 'Archived'];
+        $now = time();
+        if (!empty($r['publish_at']) && strtotime($r['publish_at']) > $now) return ['scheduled', 'Scheduled'];
+        if (!empty($r['expires_at']) && strtotime($r['expires_at']) <= $now) return ['expired', 'Expired'];
+        return ['published', 'Published'];
     }
 
     /* ---------------- POST handling ---------------- */
@@ -119,6 +118,8 @@ class AnnouncementAdminController
             switch ((string) ($post['action'] ?? '')) {
                 case 'save':    $this->save($m, $post, $files); break;
                 case 'publish': $this->publish($m, $post); break;
+                case 'archive': $this->archive($m, $post); break;
+                case 'restore': $this->restore($m, $post); break;
                 default:        $this->fail('Unknown action.');
             }
         } catch (Throwable $e) {
@@ -138,6 +139,28 @@ class AnnouncementAdminController
         $this->redirect(self::PAGE_URL);
     }
 
+    private function archive(Announcement $m, array $post): void
+    {
+        if (!self::canPublish()) $this->fail('Only admins can archive announcements.');
+        $id  = (int) ($post['id'] ?? 0);
+        $rec = $m->findById($id);
+        if (!$rec || $rec['status'] !== 'published') $this->fail('That announcement could not be found.');
+        $m->archive($id);
+        self::flash('success', 'Announcement archived.');
+        $this->redirect(self::PAGE_URL);
+    }
+
+    private function restore(Announcement $m, array $post): void
+    {
+        if (!self::canPublish()) $this->fail('Only admins can restore announcements.');
+        $id  = (int) ($post['id'] ?? 0);
+        $rec = $m->findById($id);
+        if (!$rec || $rec['status'] !== 'archived') $this->fail('That announcement could not be found.');
+        $m->restore($id);
+        self::flash('success', 'Restored as a draft.');
+        $this->redirect(self::PAGE_URL);
+    }
+
     private function save(Announcement $m, array $post, array $files): void
     {
         $id = (int) ($post['announcement_id'] ?? 0);
@@ -148,7 +171,11 @@ class AnnouncementAdminController
         }
 
         // Staff always save drafts; admins choose with the button they press.
-        $status = (self::canPublish() && (string) ($post['intent'] ?? '') === 'publish') ? 'published' : 'draft';
+        $intent = (string) ($post['intent'] ?? 'draft');
+        if (!self::canPublish())                  $status = 'draft';
+        elseif ($intent === 'publish')            $status = 'published';
+        elseif ($intent === 'keep' && $existing)  $status = $existing['status'];
+        else                                      $status = 'draft';
 
         [$raw, $db, $errors] = $this->validate($m, $post);
 
@@ -219,8 +246,10 @@ class AnnouncementAdminController
         if ($status === 'published') {
             $scheduled = !empty($db['publish_at']) && strtotime($db['publish_at']) > time();
             self::flash('success', $scheduled ? 'Announcement scheduled.' : 'Announcement published.');
-        } else {
+        } elseif ($status === 'draft') {
             self::flash('success', 'Draft saved.');
+        } else {
+            self::flash('success', 'Changes saved.');
         }
         $this->redirect(self::PAGE_URL);
     }

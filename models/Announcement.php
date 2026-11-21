@@ -110,32 +110,54 @@ class Announcement
      * MANAGEMENT METHODS (used by the "New Announcement" modal)
      * ===================================================================== */
 
-    /** Drafts for the drafts list. $authorId = null returns everyone's drafts (admins). */
-    public function listDrafts(?int $authorId, int $limit = 10): array
+    /**
+     * Every announcement regardless of status, for the admin/staff table.
+     * $tab: all | draft | scheduled | published | archived
+     * @return array{0: array, 1: int} [rows, total]
+     */
+    public function listForManage(string $tab, string $search, int $categoryId, int $page, int $perPage): array
     {
-        $where  = "a.status = 'draft'";
-        $params = [];
-        if ($authorId !== null) {
-            $where .= ' AND a.author_id = :author';
-            $params[':author'] = $authorId;
+        $where = '1=1';
+        switch ($tab) {
+            case 'draft':     $where = "a.status = 'draft'"; break;
+            case 'archived':  $where = "a.status = 'archived'"; break;
+            case 'scheduled': $where = "a.status = 'published' AND a.publish_at IS NOT NULL AND a.publish_at > NOW()"; break;
+            case 'published': $where = "a.status = 'published' AND (a.publish_at IS NULL OR a.publish_at <= NOW())"; break;
         }
+        $params = [];
+        if ($categoryId > 0) {
+            $where .= ' AND a.category_id = :cat';
+            $params[':cat'] = $categoryId;
+        }
+        if ($search !== '') {
+            $like = '%' . addcslashes($search, '%_\\') . '%';
+            $where .= ' AND (a.title LIKE :q1 OR a.summary LIKE :q2)';
+            $params[':q1'] = $params[':q2'] = $like;
+        }
+
+        $st = $this->db->prepare("SELECT COUNT(*) " . self::FROM . " WHERE $where");
+        $st->execute($params);
+        $total = (int) $st->fetchColumn();
+
         $st = $this->db->prepare(
-            "SELECT a.announcement_id, a.title, a.summary, a.content, a.category_id, a.location,
-                    a.event_date, a.is_featured, a.visibility, a.publish_at, a.expires_at,
-                    a.cover_image, a.created_at, c.category_name,
+            "SELECT a.announcement_id, a.title, a.slug, a.summary, a.content, a.cover_image, a.location,
+                    a.event_date, a.is_featured, a.status, a.visibility, a.author_id, a.publish_at,
+                    a.expires_at, a.created_at, c.category_id, c.category_name,
+                    COALESCE(a.publish_at, a.created_at) AS display_date,
                     (SELECT COUNT(*) FROM ssc_announcement_attachments t
                       WHERE t.announcement_id = a.announcement_id) AS attachment_count
              " . self::FROM . "
              WHERE $where
              ORDER BY a.created_at DESC, a.announcement_id DESC
-             LIMIT :lim"
+             LIMIT :lim OFFSET :off"
         );
         foreach ($params as $k => $v) {
-            $st->bindValue($k, $v, PDO::PARAM_INT);
+            $st->bindValue($k, $v, is_int($v) ? PDO::PARAM_INT : PDO::PARAM_STR);
         }
-        $st->bindValue(':lim', $limit, PDO::PARAM_INT);
+        $st->bindValue(':lim', $perPage, PDO::PARAM_INT);
+        $st->bindValue(':off', max(0, ($page - 1) * $perPage), PDO::PARAM_INT);
         $st->execute();
-        return $st->fetchAll(PDO::FETCH_ASSOC);
+        return [$st->fetchAll(PDO::FETCH_ASSOC), $total];
     }
 
     /** Any status (for editing). */
@@ -238,5 +260,26 @@ class Announcement
              VALUES (:a, :n, :p, :t, :s)"
         );
         $st->execute([':a' => $announcementId, ':n' => $name, ':p' => $path, ':t' => $type, ':s' => $size]);
+    }
+
+    /** Archive a published announcement (hidden from the public list; kept in the database). */
+    public function archive(int $id): void
+    {
+        $st = $this->db->prepare(
+            "UPDATE ssc_announcements
+             SET status = 'archived', archived_at = NOW()
+             WHERE announcement_id = :id AND status = 'published'"
+        );
+        $st->execute([':id' => $id]);
+    }
+
+    /** Archived -> draft, so it can be reviewed and published again. */
+    public function restore(int $id): void
+    {
+        $st = $this->db->prepare(
+            "UPDATE ssc_announcements SET status = 'draft', archived_at = NULL
+             WHERE announcement_id = :id AND status = 'archived'"
+        );
+        $st->execute([':id' => $id]);
     }
 }
