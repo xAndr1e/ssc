@@ -1,0 +1,1065 @@
+/* ==========================================================================
+   Event Management module
+   Prefix: evt-
+   Uses only the global design tokens (no hardcoded colors).
+   ========================================================================== */
+
+/* Respect the hidden attribute on every module element */
+.evt-page [hidden] {
+    display: none !important;
+}
+
+/* Module wrapper */
+.evt-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* ---------- Page header ---------- */
+
+/* Header row */
+.evt-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Page title */
+.evt-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Page subtitle */
+.evt-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Summary cards ---------- */
+
+/* Stats grid */
+.evt-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Single stat card */
+.evt-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Stat label */
+.evt-stat__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Stat number */
+.evt-stat__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ---------- Cards ---------- */
+
+/* White content container */
+.evt-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Search and filter row (plain, like the Officer Directory) */
+.evt-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Search wrapper */
+.evt-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Search icon */
+.evt-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Search input spacing for the icon */
+.evt-search .evt-input {
+    padding-left: 36px;
+}
+
+/* Custom date range wrapper */
+.evt-range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Range separator text */
+.evt-range__sep {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ---------- Form controls ---------- */
+
+/* Text inputs and textareas */
+.evt-input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Select boxes */
+.evt-select {
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Selects inside the form fill their column */
+.evt-field .evt-select {
+    width: 100%;
+}
+
+/* Focus state */
+.evt-input:focus,
+.evt-select:focus {
+    border-color: var(--color2);
+}
+
+/* Keyboard focus ring (matches the Officer Directory) */
+.evt-btn:focus-visible,
+.evt-icon-btn:focus-visible,
+.evt-input:focus-visible,
+.evt-select:focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Invalid state */
+.evt-input.is-invalid,
+.evt-select.is-invalid {
+    border-color: var(--danger);
+}
+
+/* Textareas resize vertically only */
+textarea.evt-input {
+    resize: vertical;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Base button */
+.evt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Disabled button */
+.evt-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Primary (purple) button */
+.evt-btn--primary {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* Primary hover */
+.evt-btn--primary:hover:not(:disabled) {
+    background: var(--color1);
+}
+
+/* Secondary button */
+.evt-btn--secondary {
+    color: var(--color2);
+    background: var(--surface);
+    border-color: var(--color2);
+}
+
+/* Secondary hover */
+.evt-btn--secondary:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Ghost button */
+.evt-btn--ghost {
+    color: var(--text-primary);
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Ghost hover */
+.evt-btn--ghost:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Danger button */
+.evt-btn--danger {
+    color: var(--surface);
+    background: var(--danger);
+}
+
+/* Icon-only button */
+.evt-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Icon button hover */
+.evt-icon-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+/* Disabled icon button */
+.evt-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- Table ---------- */
+
+/* Table card clips its rounded corners */
+.evt-table-card {
+    overflow: hidden;
+}
+
+/* Horizontal scroll container for small screens */
+.evt-table-wrap {
+    overflow-x: auto;
+}
+
+/* Table */
+.evt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Header and body cells */
+.evt-table th,
+.evt-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Header cells */
+.evt-table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-top: 0;
+    white-space: nowrap;
+}
+
+/* Row hover */
+.evt-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Actions column */
+.evt-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Empty and loading rows */
+.evt-empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Event cell layout */
+.evt-event {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 240px;
+}
+
+/* Thumbnail */
+.evt-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    color: var(--color2);
+    background: var(--background);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Thumbnail image */
+.evt-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Event name */
+.evt-event__name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Event short description */
+.evt-event__desc {
+    margin-top: 2px;
+    max-width: 320px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Secondary cell text */
+.evt-muted {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Row action group */
+.evt-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---------- Status badges ---------- */
+
+/* Base badge */
+.evt-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Draft */
+.evt-badge--draft {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Published */
+.evt-badge--published {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Upcoming */
+.evt-badge--upcoming {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 14%, var(--surface));
+}
+
+/* Ongoing */
+.evt-badge--ongoing {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* Completed */
+.evt-badge--completed {
+    color: var(--color2);
+    background: color-mix(in srgb, var(--color2) 12%, var(--surface));
+}
+
+/* Cancelled */
+.evt-badge--cancelled {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* ---------- Pagination ---------- */
+
+/* Pagination bar */
+.evt-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+/* Record count text */
+.evt-pagination__info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Previous / next group */
+.evt-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Current page label */
+.evt-pagination__page {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* ---------- Row menu (More) ---------- */
+
+/* Floating menu */
+.evt-menu {
+    position: fixed;
+    z-index: 1200;
+    min-width: 170px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--text-primary) 18%, transparent);
+}
+
+/* Menu item */
+.evt-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Menu item hover */
+.evt-menu__item:hover {
+    background: var(--background);
+}
+
+/* Destructive menu item */
+.evt-menu__item--danger {
+    color: var(--danger);
+}
+
+/* ---------- Modals ---------- */
+
+/* Overlay (hidden by default) */
+.evt-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+/* Confirmation modal sits above other modals */
+.evt-modal--top {
+    z-index: 1100;
+}
+
+/* Open state */
+.evt-modal--open {
+    display: flex;
+}
+
+/* Dialog */
+.evt-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 32px);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Wide dialog for the form */
+.evt-modal__dialog--wide {
+    max-width: 820px;
+}
+
+/* Small dialog for confirmations */
+.evt-modal__dialog--small {
+    max-width: 420px;
+}
+
+/* Modal header */
+.evt-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal title */
+.evt-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal scrolling body */
+.evt-modal__body {
+    flex: 1 1 auto;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Form fills the dialog so the body can scroll */
+.evt-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Modal footer */
+.evt-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Form layout ---------- */
+
+/* Section title inside the form */
+.evt-section-title {
+    margin: 24px 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* First section needs no top gap */
+.evt-modal__body > .evt-section-title:first-child {
+    margin-top: 0;
+}
+
+/* Two-column grid */
+.evt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Field wrapper */
+.evt-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field spanning both columns */
+.evt-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Field label */
+.evt-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Required marker */
+.evt-req {
+    color: var(--danger);
+}
+
+/* Inline validation message */
+.evt-error {
+    min-height: 0;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* Helper text */
+.evt-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Poster input row */
+.evt-poster-input {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Poster preview box */
+.evt-poster-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    font-size: 24px;
+    color: var(--text-muted);
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Poster preview image */
+.evt-poster-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Poster input column */
+.evt-poster-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+}
+
+/* ---------- Organizers ---------- */
+
+/* Organizer picker */
+.evt-organizers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Scrollable officer list */
+.evt-organizer-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* Officer row */
+.evt-org-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Last officer row */
+.evt-org-row:last-child {
+    border-bottom: 0;
+}
+
+/* Officer label */
+.evt-org-row label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Officer position text */
+.evt-org-row small {
+    color: var(--text-muted);
+}
+
+/* Assignment role input */
+.evt-org-row .evt-input {
+    width: 180px;
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* ---------- Schedule items ---------- */
+
+/* Schedule row */
+.evt-sched {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) 110px 110px minmax(0, 1.4fr) auto;
+    gap: 8px;
+    align-items: start;
+    margin-bottom: 8px;
+    padding: 10px;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Schedule description spans the row */
+.evt-sched__desc {
+    grid-column: 1 / -1;
+}
+
+/* Schedule row controls */
+.evt-sched__tools {
+    display: flex;
+    gap: 2px;
+}
+
+/* ---------- Attachments ---------- */
+
+/* Attachment list */
+.evt-attach-list {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Attachment row */
+.evt-attach-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* Spacing between attachment rows */
+.evt-attach-item + .evt-attach-item {
+    margin-top: 6px;
+}
+
+/* Attachment name link */
+.evt-attach-item a {
+    color: var(--color2);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+/* Upload label button */
+.evt-upload-btn {
+    margin-bottom: 6px;
+}
+
+/* ---------- Event details ---------- */
+
+/* Poster in the detail view */
+.evt-detail__poster {
+    width: 100%;
+    max-height: 260px;
+    margin-bottom: 16px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Detail heading row */
+.evt-detail__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+/* Detail title */
+.evt-detail__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Detail description */
+.evt-detail__desc {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+/* Detail facts grid */
+.evt-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 16px;
+}
+
+/* Fact label */
+.evt-facts dt {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+/* Fact value */
+.evt-facts dd {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* Detail sub-heading */
+.evt-detail__sub {
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Detail lists */
+.evt-detail__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Detail list rows */
+.evt-detail__list li {
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Last detail row */
+.evt-detail__list li:last-child {
+    border-bottom: 0;
+}
+
+/* ---------- Toasts ---------- */
+
+/* Toast stack */
+.evt-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Toast */
+.evt-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--surface);
+    background: var(--text-primary);
+    border-radius: 10px;
+}
+
+/* Success toast */
+.evt-toast--success {
+    background: var(--success);
+}
+
+/* Error toast */
+.evt-toast--error {
+    background: var(--danger);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+    /* Stats wrap to three columns */
+    .evt-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Schedule rows stack in two columns */
+    .evt-sched {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Schedule title and tools use the full row */
+    .evt-sched__title,
+    .evt-sched__tools {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    /* Compact page padding on phones */
+    .evt-page {
+        padding: 16px;
+    }
+
+    /* Header action fills the width */
+    .evt-header .evt-btn {
+        width: 100%;
+    }
+
+    /* Stats use two columns */
+    .evt-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Filters stack */
+    .evt-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Filter controls fill the width */
+    .evt-toolbar .evt-select,
+    .evt-range {
+        width: 100%;
+    }
+
+    /* Date range inputs share the row */
+    .evt-range .evt-input {
+        flex: 1 1 0;
+    }
+
+    /* Form becomes a single column */
+    .evt-grid,
+    .evt-facts {
+        grid-template-columns: 1fr;
+    }
+
+    /* Organizer role input moves below the name */
+    .evt-org-row {
+        flex-wrap: wrap;
+    }
+
+    /* Role input fills its row */
+    .evt-org-row .evt-input {
+        width: 100%;
+    }
+
+    /* Modals use the full screen */
+    .evt-modal {
+        padding: 0;
+    }
+
+    /* Dialogs fill the viewport */
+    .evt-modal__dialog,
+    .evt-modal__dialog--wide {
+        max-width: 100%;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    /* Confirmation dialog keeps its compact size */
+    .evt-modal__dialog--small {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    /* Confirmation overlay stays centered with a gutter */
+    .evt-modal--top {
+        padding: 16px;
+    }
+
+    /* Footer buttons share the row */
+    .evt-modal__footer .evt-btn {
+        flex: 1 1 auto;
+    }
+
+    /* Pagination stacks */
+    .evt-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Pagination controls spread out */
+    .evt-pagination__controls {
+        justify-content: space-between;
+    }
+}
