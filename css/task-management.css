@@ -1,0 +1,1249 @@
+/* ==========================================================================
+   Task Management module
+   Prefix: tsk-
+   Uses only the global design tokens (no hardcoded colors).
+   Mirrors the structure and sizing of css/event-management.css.
+   ========================================================================== */
+
+/* Respect the hidden attribute on every module element */
+.tsk-page [hidden] {
+    display: none !important;
+}
+
+/* Module wrapper */
+.tsk-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* Lock page scroll while a modal is open */
+body.tsk-lock {
+    overflow: hidden;
+}
+
+/* ---------- Page header ---------- */
+
+/* Header row */
+.tsk-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Page title */
+.tsk-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Page subtitle */
+.tsk-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Summary cards ---------- */
+
+/* Stats grid */
+.tsk-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Single stat card */
+.tsk-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Stat label */
+.tsk-stat__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Stat number */
+.tsk-stat__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Overdue number turns red only when there are overdue tasks (class set by JS) */
+.tsk-stat--danger.is-active .tsk-stat__value {
+    color: var(--danger);
+}
+
+/* ---------- Cards ---------- */
+
+/* White content container */
+.tsk-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Search and filter row (plain, like the Officer Directory) */
+.tsk-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Search wrapper */
+.tsk-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Search icon */
+.tsk-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Search input spacing for the icon */
+.tsk-search .tsk-input {
+    padding-left: 36px;
+}
+
+/* ---------- Form controls ---------- */
+
+/* Text inputs and textareas */
+.tsk-input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Select boxes */
+.tsk-select {
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Selects inside the form fill their column */
+.tsk-field .tsk-select {
+    width: 100%;
+}
+
+/* Focus state */
+.tsk-input:focus,
+.tsk-select:focus {
+    border-color: var(--color2);
+}
+
+/* Keyboard focus ring (matches the Officer Directory) */
+.tsk-btn:focus-visible,
+.tsk-icon-btn:focus-visible,
+.tsk-input:focus-visible,
+.tsk-select:focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Invalid state */
+.tsk-input.is-invalid,
+.tsk-select.is-invalid {
+    border-color: var(--danger);
+}
+
+/* Textareas resize vertically only */
+textarea.tsk-input {
+    resize: vertical;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Base button */
+.tsk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Disabled button */
+.tsk-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Compact button used in table rows and lists */
+.tsk-btn--sm {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Primary (purple) button */
+.tsk-btn--primary {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* Primary hover */
+.tsk-btn--primary:hover:not(:disabled) {
+    background: var(--color1);
+}
+
+/* Outlined button (same look as the Event ghost button) */
+.tsk-btn--outline {
+    color: var(--text-primary);
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Outlined hover */
+.tsk-btn--outline:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Danger button */
+.tsk-btn--danger {
+    color: var(--surface);
+    background: var(--danger);
+}
+
+/* Icon-only button */
+.tsk-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Icon button hover */
+.tsk-icon-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+/* Disabled icon button */
+.tsk-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- Table ---------- */
+
+/* Table card clips its rounded corners */
+.tsk-table-card {
+    overflow: hidden;
+}
+
+/* Horizontal scroll container for small screens */
+.tsk-table-wrap {
+    overflow-x: auto;
+}
+
+/* Table */
+.tsk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Header and body cells */
+.tsk-table th,
+.tsk-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Header cells */
+.tsk-table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-top: 0;
+    white-space: nowrap;
+}
+
+/* Row hover */
+.tsk-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Actions column */
+.tsk-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Empty and loading rows */
+.tsk-empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Task cell */
+.tsk-task {
+    min-width: 240px;
+    max-width: 380px;
+}
+
+/* Task name */
+.tsk-task__title {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Task ID and short description line */
+.tsk-task__desc {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Task ID prefix */
+.tsk-id {
+    margin-right: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Secondary cell text */
+.tsk-muted {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Assigned officers cell */
+.tsk-assignees {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Overlapping avatar stack */
+.tsk-avatars {
+    display: flex;
+}
+
+/* Avatar circle */
+.tsk-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color2);
+    background: var(--color3);
+    border-radius: 50%;
+}
+
+/* Small avatar used in stacks and lists */
+.tsk-avatar--sm {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+    border: 2px solid var(--surface);
+}
+
+/* Overlap every avatar after the first */
+.tsk-avatars .tsk-avatar + .tsk-avatar {
+    margin-left: -8px;
+}
+
+/* Officer names beside the avatars */
+.tsk-assignees__name {
+    font-size: 0.9rem;
+}
+
+/* Due time under the date */
+.tsk-due__time {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Overdue deadline date */
+.tsk-due--overdue .tsk-due__date {
+    font-weight: 600;
+    color: var(--danger);
+}
+
+/* Row action group */
+.tsk-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+/* ---------- Badges ---------- */
+
+/* Base badge */
+.tsk-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Status: pending */
+.tsk-badge--pending {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Status: in progress */
+.tsk-badge--in_progress {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Status: completed */
+.tsk-badge--completed {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* Status: cancelled */
+.tsk-badge--cancelled {
+    color: var(--text-muted);
+    background: var(--background);
+}
+
+/* Derived overdue badge (never stored) */
+.tsk-badge--overdue {
+    margin-left: 6px;
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* Priority: low */
+.tsk-badge--low {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Priority: medium */
+.tsk-badge--medium {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Priority: high */
+.tsk-badge--high {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 14%, var(--surface));
+}
+
+/* Priority: urgent */
+.tsk-badge--urgent {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* ---------- Pagination ---------- */
+
+/* Pagination bar */
+.tsk-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+/* Record count text */
+.tsk-pagination__info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Previous / next group */
+.tsk-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Current page label */
+.tsk-pagination__page {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* ---------- Row menu (More) ---------- */
+
+/* Floating menu */
+.tsk-menu {
+    position: fixed;
+    z-index: 1200;
+    min-width: 190px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--text-primary) 18%, transparent);
+}
+
+/* Menu item */
+.tsk-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Menu item hover */
+.tsk-menu__item:hover {
+    background: var(--background);
+}
+
+/* Destructive menu item */
+.tsk-menu__item--danger {
+    color: var(--danger);
+}
+
+/* Menu group heading */
+.tsk-menu__label {
+    padding: 8px 12px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+/* Divider between menu groups */
+.tsk-menu__sep {
+    height: 1px;
+    margin: 6px 0;
+    background: var(--border-color);
+}
+
+/* ---------- Modals ---------- */
+
+/* Overlay (hidden by default) */
+.tsk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+/* Confirmation modal sits above other modals */
+.tsk-modal--top {
+    z-index: 1100;
+}
+
+/* Open state */
+.tsk-modal.is-open {
+    display: flex;
+}
+
+/* Dialog */
+.tsk-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 32px);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Wide dialog for the form and details */
+.tsk-modal__dialog--wide {
+    max-width: 820px;
+}
+
+/* Small dialog for confirmations */
+.tsk-modal__dialog--small {
+    max-width: 420px;
+}
+
+/* Modal header */
+.tsk-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal title */
+.tsk-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal scrolling body */
+.tsk-modal__body {
+    flex: 1 1 auto;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Form fills the dialog so the body can scroll */
+.tsk-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Modal footer */
+.tsk-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Form layout ---------- */
+
+/* Section title inside the form and details */
+.tsk-section-title {
+    margin: 24px 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* First section needs no top gap */
+.tsk-modal__body > .tsk-section-title:first-child {
+    margin-top: 0;
+}
+
+/* Two-column grid */
+.tsk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Field wrapper */
+.tsk-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field spanning both columns */
+.tsk-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Field label */
+.tsk-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Required marker */
+.tsk-req {
+    color: var(--danger);
+}
+
+/* Inline validation message */
+.tsk-error {
+    min-height: 0;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* Helper text */
+.tsk-hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Officer assignment ---------- */
+
+/* Assignment picker */
+.tsk-assign {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* "Leave unassigned" checkbox row */
+.tsk-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Scrollable officer list */
+.tsk-officer-list {
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* List is inactive while "Leave unassigned" is ticked */
+.tsk-officer-list.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Officer row */
+.tsk-officer {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Last officer row */
+.tsk-officer:last-child {
+    border-bottom: 0;
+}
+
+/* Checkbox, avatar and name */
+.tsk-officer__main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Officer name and position */
+.tsk-officer__text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Officer position text */
+.tsk-officer__text small {
+    color: var(--text-muted);
+}
+
+/* Remarks input under a selected officer */
+.tsk-officer__remarks {
+    margin-top: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* ---------- Attachments ---------- */
+
+/* Attachment list */
+.tsk-attach-list {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Attachment row */
+.tsk-attach {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* Spacing between attachment rows */
+.tsk-attach + .tsk-attach {
+    margin-top: 6px;
+}
+
+/* Attachment name link */
+.tsk-attach__name {
+    color: var(--color2);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+/* Attachment uploader and date */
+.tsk-attach__meta {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Task details ---------- */
+
+/* Detail heading block */
+.tsk-detail__head {
+    margin-bottom: 16px;
+}
+
+/* Detail title */
+.tsk-detail__title {
+    margin: 4px 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Detail badge row */
+.tsk-detail__badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Facts grid */
+.tsk-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Single fact */
+.tsk-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Fact label */
+.tsk-info__label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+/* Fact value */
+.tsk-info__value {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* Multi-line text blocks */
+.tsk-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+/* Progress label row */
+.tsk-progress__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+/* Progress track */
+.tsk-progress__track {
+    height: 8px;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* Progress fill */
+.tsk-progress__fill {
+    height: 100%;
+    background: var(--color2);
+}
+
+/* Assignment list */
+.tsk-assignments {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Single assignment */
+.tsk-assignment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Officer identity */
+.tsk-assignment__who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+    font-size: 14px;
+}
+
+/* Position and remarks line */
+.tsk-assignment__remarks {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Status select and update button */
+.tsk-assignment__control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Compact select inside an assignment */
+.tsk-assignment__control .tsk-select {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Comment list */
+.tsk-comments {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* Single comment */
+.tsk-comment {
+    padding: 10px 12px;
+    background: var(--background);
+    border-radius: 10px;
+}
+
+/* Comment author and time */
+.tsk-comment__meta {
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Comment author name */
+.tsk-comment__meta strong {
+    color: var(--text-primary);
+}
+
+/* Comment form */
+.tsk-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Comment submit button aligns right */
+.tsk-comment-form .tsk-btn {
+    align-self: flex-end;
+}
+
+/* Activity timeline */
+.tsk-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 0 6px;
+    padding: 0 0 0 16px;
+    list-style: none;
+    border-left: 2px solid var(--border-color);
+}
+
+/* Timeline entry */
+.tsk-timeline__item {
+    position: relative;
+    font-size: 14px;
+}
+
+/* Timeline dot */
+.tsk-timeline__item::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -21px;
+    width: 8px;
+    height: 8px;
+    background: var(--color2);
+    border-radius: 50%;
+}
+
+/* Timeline user and time */
+.tsk-timeline__meta {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Toasts ---------- */
+
+/* Toast stack */
+.tsk-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Toast */
+.tsk-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--surface);
+    background: var(--text-primary);
+    border-radius: 10px;
+}
+
+/* Success toast */
+.tsk-toast--success {
+    background: var(--success);
+}
+
+/* Error toast */
+.tsk-toast--error {
+    background: var(--danger);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    /* Stats wrap to three columns */
+    .tsk-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+    /* Compact page padding on phones */
+    .tsk-page {
+        padding: 16px;
+    }
+
+    /* Header action fills the width */
+    .tsk-header .tsk-btn {
+        width: 100%;
+    }
+
+    /* Stats use two columns */
+    .tsk-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Filters stack */
+    .tsk-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Filter controls fill the width */
+    .tsk-toolbar .tsk-select {
+        width: 100%;
+    }
+
+    /* Form and facts become a single column */
+    .tsk-grid,
+    .tsk-info {
+        grid-template-columns: 1fr;
+    }
+
+    /* Table turns into stacked cards */
+    .tsk-table thead {
+        display: none;
+    }
+
+    /* Every table part becomes a block */
+    .tsk-table,
+    .tsk-table tbody,
+    .tsk-table tr,
+    .tsk-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* One card per task */
+    .tsk-table tr {
+        padding: 8px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* First card needs no divider */
+    .tsk-table tr:first-child {
+        border-top: 0;
+    }
+
+    /* Label on the left, value on the right */
+    .tsk-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        border-top: 0;
+        box-sizing: border-box;
+    }
+
+    /* Column name pulled from data-label */
+    .tsk-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 90px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    /* Loading and empty messages stay centred */
+    .tsk-table td.tsk-empty {
+        display: block;
+    }
+
+    /* Task cell uses the full width */
+    .tsk-task {
+        min-width: 0;
+        max-width: none;
+    }
+
+    /* Row actions can wrap */
+    .tsk-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Modals use the full screen */
+    .tsk-modal {
+        padding: 0;
+    }
+
+    /* Dialogs fill the viewport */
+    .tsk-modal__dialog,
+    .tsk-modal__dialog--wide {
+        max-width: 100%;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    /* Confirmation dialog keeps its compact size */
+    .tsk-modal__dialog--small {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    /* Confirmation overlay stays centred with a gutter */
+    .tsk-modal--top {
+        padding: 16px;
+    }
+
+    /* Footer buttons share the row */
+    .tsk-modal__footer .tsk-btn {
+        flex: 1 1 auto;
+    }
+
+    /* Pagination stacks */
+    .tsk-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Pagination controls spread out */
+    .tsk-pagination__controls {
+        justify-content: space-between;
+    }
+
+}
