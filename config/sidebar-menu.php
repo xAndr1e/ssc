@@ -53,7 +53,7 @@ if (!function_exists('ssc_normalize_role')) {
                     ['page' => 'events-and-activities.php', 'label' => 'Events & Activities',  'icon' => 'fa-calendar-days',     'roles' => $all],
                     ['page' => 'task-management.php',       'label' => 'Task Management',      'icon' => 'fa-list-check',        'roles' => $all],
                     ['page' => 'duty-monitoring.php',       'label' => 'Duty Monitoring',      'icon' => 'fa-user-clock',        'roles' => $all],
-                    ['page' => 'documents.php',             'label' => 'Documents',            'icon' => 'fa-folder-open',       'roles' => $all],
+                    ['page' => 'document-management.php',   'label' => 'Documents',            'icon' => 'fa-folder-open',       'roles' => $all],
                 ],
             ],
             [

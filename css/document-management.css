@@ -1,0 +1,1165 @@
+/* ==========================================================================
+   Document Management module
+   Prefix: doc-
+   Uses only the global design tokens (no hardcoded colors).
+   ========================================================================== */
+
+/* Respect the hidden attribute on every module element */
+.doc-page [hidden] {
+    display: none !important;
+}
+
+/* Module wrapper */
+.doc-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* Lock page scroll while a modal is open */
+body.doc-lock {
+    overflow: hidden;
+}
+
+/* ---------- Page header ---------- */
+
+/* Header row */
+.doc-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Page title */
+.doc-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Page subtitle */
+.doc-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Summary cards ---------- */
+
+/* Stats grid */
+.doc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Single stat card */
+.doc-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Stat label */
+.doc-stat__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Stat number */
+.doc-stat__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ---------- Cards ---------- */
+
+/* White content container */
+.doc-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Search and filter row */
+.doc-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Search wrapper */
+.doc-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Search icon */
+.doc-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Search input spacing for the icon */
+.doc-search .doc-input {
+    padding-left: 36px;
+}
+
+/* Date range group */
+.doc-daterange {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Date range separator */
+.doc-daterange span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Grid and table switch */
+.doc-switch {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* Switch button */
+.doc-switch__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Active switch button */
+.doc-switch__btn.is-active {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* ---------- Category tabs ---------- */
+
+/* Tab row */
+.doc-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Single tab */
+.doc-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+/* Tab hover */
+.doc-tab:hover {
+    color: var(--text-primary);
+}
+
+/* Active tab */
+.doc-tab.is-active {
+    font-weight: 600;
+    color: var(--color2);
+    border-bottom-color: var(--color2);
+}
+
+/* Count beside the tab name */
+.doc-tab__count {
+    padding: 1px 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Archive switch pushes to the end of the tab row */
+.doc-tabs__spacer {
+    flex: 1 1 auto;
+}
+
+/* ---------- Form controls ---------- */
+
+/* Text inputs and textareas */
+.doc-input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Select boxes */
+.doc-select {
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Selects inside the form fill their column */
+.doc-field .doc-select {
+    width: 100%;
+}
+
+/* Date inputs in the toolbar stay compact */
+.doc-daterange .doc-input {
+    width: 150px;
+}
+
+/* Focus state */
+.doc-input:focus,
+.doc-select:focus {
+    border-color: var(--color2);
+}
+
+/* Keyboard focus ring */
+.doc-btn:focus-visible,
+.doc-icon-btn:focus-visible,
+.doc-tab:focus-visible,
+.doc-switch__btn:focus-visible,
+.doc-input:focus-visible,
+.doc-select:focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Invalid state */
+.doc-input.is-invalid,
+.doc-select.is-invalid {
+    border-color: var(--danger);
+}
+
+/* Textareas resize vertically only */
+textarea.doc-input {
+    resize: vertical;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Base button */
+.doc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Disabled button */
+.doc-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Compact button used in cards and rows */
+.doc-btn--sm {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Primary (purple) button */
+.doc-btn--primary {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* Primary hover */
+.doc-btn--primary:hover:not(:disabled) {
+    background: var(--color1);
+}
+
+/* Outlined button */
+.doc-btn--outline {
+    color: var(--text-primary);
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Outlined hover */
+.doc-btn--outline:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Icon-only button */
+.doc-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Icon button hover */
+.doc-icon-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+/* ---------- File type badge ---------- */
+
+/* Base badge */
+.doc-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-radius: 6px;
+}
+
+/* PDF */
+.doc-badge--pdf {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* Word */
+.doc-badge--doc {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Excel */
+.doc-badge--xls {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* PowerPoint */
+.doc-badge--ppt {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 14%, var(--surface));
+}
+
+/* Access level pill */
+.doc-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Restricted access levels stand out slightly */
+.doc-pill--admin,
+.doc-pill--private {
+    color: var(--color2);
+    background: var(--color3);
+}
+
+/* ---------- Grid view ---------- */
+
+/* Card grid */
+.doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+/* Document card */
+.doc-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Card top row */
+.doc-item__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Card title button */
+.doc-item__title {
+    display: -webkit-box;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Card title hover */
+.doc-item__title:hover {
+    color: var(--color2);
+}
+
+/* Card description */
+.doc-item__desc {
+    display: -webkit-box;
+    margin: 0;
+    min-height: 2.8em;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Card meta line */
+.doc-item__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Card footer */
+.doc-item__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Table view ---------- */
+
+/* Table card clips its rounded corners */
+.doc-table-card {
+    overflow: hidden;
+}
+
+/* Horizontal scroll container for small screens */
+.doc-table-wrap {
+    overflow-x: auto;
+}
+
+/* Table */
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Header and body cells */
+.doc-table th,
+.doc-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Header cells */
+.doc-table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-top: 0;
+    white-space: nowrap;
+}
+
+/* Row hover */
+.doc-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Actions column */
+.doc-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Title cell */
+.doc-cell-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 240px;
+    max-width: 380px;
+}
+
+/* Title button inside the table */
+.doc-cell-title .doc-item__title {
+    display: block;
+    -webkit-line-clamp: unset;
+}
+
+/* Secondary cell text */
+.doc-muted {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Row action group */
+.doc-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+/* ---------- Empty and error states ---------- */
+
+/* Message block */
+.doc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Empty state heading */
+.doc-empty strong {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+/* Error variant */
+.doc-empty--error strong {
+    color: var(--danger);
+}
+
+/* ---------- Pagination ---------- */
+
+/* Pagination bar */
+.doc-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+/* Record count text */
+.doc-pagination__info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Previous / next group */
+.doc-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Current page label */
+.doc-pagination__page {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* ---------- Row menu (three dots) ---------- */
+
+/* Floating menu */
+.doc-menu {
+    position: fixed;
+    z-index: 1200;
+    min-width: 180px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--text-primary) 18%, transparent);
+}
+
+/* Menu item */
+.doc-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Menu item hover */
+.doc-menu__item:hover {
+    background: var(--background);
+}
+
+/* Divider between menu groups */
+.doc-menu__sep {
+    height: 1px;
+    margin: 6px 0;
+    background: var(--border-color);
+}
+
+/* ---------- Modals ---------- */
+
+/* Overlay (hidden by default) */
+.doc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+/* Confirmation modal sits above other modals */
+.doc-modal--top {
+    z-index: 1100;
+}
+
+/* Open state */
+.doc-modal.is-open {
+    display: flex;
+}
+
+/* Dialog */
+.doc-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 32px);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Wide dialog for the details view */
+.doc-modal__dialog--wide {
+    max-width: 820px;
+}
+
+/* Small dialog for confirmations */
+.doc-modal__dialog--small {
+    max-width: 420px;
+}
+
+/* Modal header */
+.doc-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal title */
+.doc-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal scrolling body */
+.doc-modal__body {
+    flex: 1 1 auto;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Form fills the dialog so the body can scroll */
+.doc-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Modal footer */
+.doc-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Form layout ---------- */
+
+/* Two-column grid */
+.doc-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Field wrapper */
+.doc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field spanning both columns */
+.doc-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Field label */
+.doc-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Required marker */
+.doc-req {
+    color: var(--danger);
+}
+
+/* Inline validation message */
+.doc-error {
+    min-height: 0;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* Helper text */
+.doc-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Current file box shown while editing */
+.doc-currentfile {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-radius: 8px;
+    word-break: break-all;
+}
+
+/* ---------- Details modal ---------- */
+
+/* Section title */
+.doc-section-title {
+    margin: 24px 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Detail heading block */
+.doc-detail__head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Detail title */
+.doc-detail__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Multi-line text */
+.doc-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+/* Facts grid */
+.doc-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Single fact */
+.doc-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Fact label */
+.doc-info__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Fact value */
+.doc-info__value {
+    font-size: 14px;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+/* Preview area */
+.doc-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Preview frame */
+.doc-preview iframe {
+    display: block;
+    width: 100%;
+    height: 60vh;
+    border: 0;
+    background: var(--surface);
+}
+
+/* Preview message */
+.doc-preview__note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 16px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+/* Version list */
+.doc-versions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Single version */
+.doc-version {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Current version highlight */
+.doc-version--current {
+    background: var(--background);
+}
+
+/* Version text block */
+.doc-version__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+/* Version file name */
+.doc-version__text strong {
+    word-break: break-all;
+}
+
+/* Version meta and notes */
+.doc-version__meta {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Toasts ---------- */
+
+/* Toast stack */
+.doc-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Toast */
+.doc-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--surface);
+    background: var(--text-primary);
+    border-radius: 10px;
+}
+
+/* Success toast */
+.doc-toast--success {
+    background: var(--success);
+}
+
+/* Error toast */
+.doc-toast--error {
+    background: var(--danger);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    /* Stats wrap to two columns */
+    .doc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+    /* Compact page padding on phones */
+    .doc-page {
+        padding: 16px;
+    }
+
+    /* Header action fills the width */
+    .doc-header .doc-btn {
+        width: 100%;
+    }
+
+    /* Filters stack */
+    .doc-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Filter controls fill the width */
+    .doc-toolbar .doc-select,
+    .doc-daterange,
+    .doc-daterange .doc-input {
+        width: 100%;
+    }
+
+    /* View switch fills the width */
+    .doc-switch {
+        display: flex;
+    }
+
+    /* Switch buttons share the row */
+    .doc-switch__btn {
+        flex: 1 1 0;
+    }
+
+    /* Form and facts become a single column */
+    .doc-grid-2,
+    .doc-info {
+        grid-template-columns: 1fr;
+    }
+
+    /* Cards use one column */
+    .doc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Table turns into stacked cards */
+    .doc-table thead {
+        display: none;
+    }
+
+    /* Every table part becomes a block */
+    .doc-table,
+    .doc-table tbody,
+    .doc-table tr,
+    .doc-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* One card per document */
+    .doc-table tr {
+        padding: 8px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* First card needs no divider */
+    .doc-table tr:first-child {
+        border-top: 0;
+    }
+
+    /* Label on the left, value on the right */
+    .doc-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        border-top: 0;
+        box-sizing: border-box;
+    }
+
+    /* Column name pulled from data-label */
+    .doc-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 90px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    /* Title cell uses the full width */
+    .doc-cell-title {
+        min-width: 0;
+        max-width: none;
+    }
+
+    /* Modals use the full screen */
+    .doc-modal {
+        padding: 0;
+    }
+
+    /* Dialogs fill the viewport */
+    .doc-modal__dialog,
+    .doc-modal__dialog--wide {
+        max-width: 100%;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    /* Confirmation dialog keeps its compact size */
+    .doc-modal__dialog--small {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    /* Confirmation overlay stays centred with a gutter */
+    .doc-modal--top {
+        padding: 16px;
+    }
+
+    /* Footer buttons share the row */
+    .doc-modal__footer .doc-btn {
+        flex: 1 1 auto;
+    }
+
+    /* Preview frame is shorter on phones */
+    .doc-preview iframe {
+        height: 50vh;
+    }
+
+    /* Pagination stacks */
+    .doc-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Pagination controls spread out */
+    .doc-pagination__controls {
+        justify-content: space-between;
+    }
+
+}

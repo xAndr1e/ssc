@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   Permit Request module
+   Prefix: prm-
+   Uses only the global design tokens (no hardcoded colors).
+   Mirrors the structure and sizing of css/duty-monitoring.css.
+   ========================================================================== */
+
+/* Respect the hidden attribute on every module element */
+.prm-page [hidden] {
+    display: none !important;
+}
+
+/* Module wrapper */
+.prm-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* Border-box sizing for everything inside the module */
+.prm-page *,
+.prm-page *::before,
+.prm-page *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Page header ---------- */
+
+/* Header row */
+.prm-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Page title */
+.prm-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Page subtitle */
+.prm-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Summary cards ---------- */
+
+/* Stats grid (five cards) */
+.prm-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Single stat card */
+.prm-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Stat label */
+.prm-stat__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Stat number */
+.prm-stat__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ---------- Cards ---------- */
+
+/* White content container */
+.prm-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- Tabs (list view) ---------- */
+
+/* Tab bar */
+.prm-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+/* Tab */
+.prm-tab {
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Tab hover */
+.prm-tab:hover {
+    color: var(--text-primary);
+}
+
+/* Active tab */
+.prm-tab.is-active {
+    font-weight: 600;
+    color: var(--color2);
+    border-bottom-color: var(--color2);
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Search and filter row (plain, like the Duty page) */
+.prm-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Search wrapper */
+.prm-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Search icon */
+.prm-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Search input spacing for the icon */
+.prm-search .prm-input {
+    padding-left: 36px;
+}
+
+/* Date filter (label + input) */
+.prm-date-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Date input inside the filter */
+.prm-date-filter .prm-input {
+    width: auto;
+}
+
+/* ---------- Form controls ---------- */
+
+/* Text inputs, textareas and form selects */
+.prm-input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Select boxes */
+.prm-select {
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Selects inside forms fill their column */
+.prm-field .prm-select {
+    width: 100%;
+}
+
+/* Focus state */
+.prm-input:focus,
+.prm-select:focus {
+    border-color: var(--color2);
+}
+
+/* Keyboard focus ring */
+.prm-btn:focus-visible,
+.prm-icon-btn:focus-visible,
+.prm-input:focus-visible,
+.prm-select:focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Invalid state */
+.prm-input.is-invalid,
+.prm-select.is-invalid {
+    border-color: var(--danger);
+}
+
+/* Textareas resize vertically only */
+textarea.prm-input {
+    resize: vertical;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Base button (outlined) */
+.prm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Base hover */
+.prm-btn:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Disabled button */
+.prm-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Primary (purple) button */
+.prm-btn--primary {
+    color: var(--surface);
+    background: var(--color2);
+    border-color: transparent;
+}
+
+/* Primary hover */
+.prm-btn--primary:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--color1);
+}
+
+/* Outlined button (explicit alias of the base look) */
+.prm-btn--outline {
+    color: var(--text-primary);
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Outlined hover */
+.prm-btn--outline:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Success button (approve) */
+.prm-btn--success {
+    color: var(--surface);
+    background: var(--success);
+    border-color: transparent;
+}
+
+/* Success hover */
+.prm-btn--success:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--success);
+    filter: brightness(0.95);
+}
+
+/* Warning button (return for correction) */
+.prm-btn--warning {
+    color: var(--surface);
+    background: var(--warning);
+    border-color: transparent;
+}
+
+/* Warning hover */
+.prm-btn--warning:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--warning);
+    filter: brightness(0.95);
+}
+
+/* Danger button */
+.prm-btn--danger {
+    color: var(--surface);
+    background: var(--danger);
+    border-color: transparent;
+}
+
+/* Danger hover */
+.prm-btn--danger:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--danger);
+    filter: brightness(0.95);
+}
+
+/* Icon-only button */
+.prm-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Icon button hover */
+.prm-icon-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+/* Destructive icon button */
+.prm-icon-btn--danger:hover:not(:disabled) {
+    color: var(--danger);
+}
+
+/* Disabled icon button */
+.prm-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- Table ---------- */
+
+/* Horizontal scroll container for small screens */
+.prm-table-wrap {
+    overflow-x: auto;
+}
+
+/* Table card clips its rounded corners */
+.prm-card {
+    overflow: hidden;
+}
+
+/* Table */
+.prm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Header and body cells */
+.prm-table th,
+.prm-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Header cells */
+.prm-table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-top: 0;
+    white-space: nowrap;
+}
+
+/* Row hover */
+.prm-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Actions column */
+.prm-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Empty and loading rows */
+.prm-empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Reference number */
+.prm-ref {
+    font-weight: 600;
+    color: var(--color2);
+    white-space: nowrap;
+}
+
+/* Title cell */
+.prm-main {
+    min-width: 220px;
+    max-width: 340px;
+}
+
+/* Activity title */
+.prm-cell-title {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Secondary line under a value */
+.prm-cell-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Row action group */
+.prm-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+/* ---------- Badges ---------- */
+
+/* Base badge */
+.prm-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Neutral statuses */
+.prm-badge--draft,
+.prm-badge--cancelled,
+.prm-badge--none {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Pending and corrections */
+.prm-badge--pending,
+.prm-badge--returned {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 14%, var(--surface));
+}
+
+/* Under review */
+.prm-badge--under_review {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Approved */
+.prm-badge--approved {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* Rejected */
+.prm-badge--rejected {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* ---------- Pagination ---------- */
+
+/* Pagination bar */
+.prm-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+/* Record count text */
+.prm-pagination__info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Previous / next group */
+.prm-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Current page label */
+.prm-pagination__page {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* ---------- Modals ---------- */
+
+/* Overlay (hidden until .is-open is set by JS) */
+.prm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+/* Open overlay */
+.prm-modal.is-open {
+    display: flex;
+}
+
+/* Confirmation modal sits above other modals */
+.prm-modal--top {
+    z-index: 1100;
+}
+
+/* Dialog */
+.prm-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 32px);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Small dialog for confirmations */
+.prm-modal__dialog--small {
+    max-width: 420px;
+}
+
+/* Wide dialog for the form and details */
+.prm-modal__dialog--wide {
+    max-width: 860px;
+}
+
+/* Modal header */
+.prm-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal title */
+.prm-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal scrolling body */
+.prm-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Form fills the dialog so the body can scroll and the footer stays pinned */
+.prm-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Modal footer */
+.prm-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Form layout ---------- */
+
+/* Section title inside the form and details */
+.prm-section-title {
+    margin: 24px 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* First section needs no top gap */
+.prm-modal__body > .prm-section-title:first-child,
+.prm-notice + .prm-section-title {
+    margin-top: 0;
+}
+
+/* Two-column grid */
+.prm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Field wrapper */
+.prm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field spanning both columns */
+.prm-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Field label */
+.prm-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Required marker */
+.prm-req {
+    color: var(--danger);
+}
+
+/* Field error text */
+.prm-error {
+    color: var(--danger);
+    font-size: 12px;
+}
+
+/* Helper text */
+.prm-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Notice banner (returned for correction) */
+.prm-notice {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--warning) 25%, var(--border-color));
+    border-radius: 8px;
+}
+
+/* ---------- Attachments ---------- */
+
+/* File list */
+.prm-file-list {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+/* File row */
+.prm-file-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 0.875rem;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* File link */
+.prm-file-list a {
+    font-weight: 600;
+    color: var(--color2);
+    text-decoration: none;
+}
+
+/* File size and uploader */
+.prm-file-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ---------- Details ---------- */
+
+/* Reference + status row */
+.prm-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+/* Reference number */
+.prm-detail-ref {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+/* Activity title */
+.prm-detail-title {
+    margin: 2px 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Facts grid */
+.prm-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 20px;
+    margin-bottom: 20px;
+}
+
+/* Fact label */
+.prm-info__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+/* Fact value */
+.prm-info__value {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* Multi-line text block */
+.prm-block {
+    margin-bottom: 12px;
+}
+
+/* Text inside a block */
+.prm-block p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+}
+
+/* ---------- Review panel ---------- */
+
+/* Review box */
+.prm-review {
+    margin-bottom: 20px;
+    padding: 14px;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Review heading */
+.prm-review__title {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color2);
+}
+
+/* Review text */
+.prm-review p {
+    margin: 0 0 8px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Review button row */
+.prm-review__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ---------- Approval history ---------- */
+
+/* Review round group */
+.prm-round {
+    margin-bottom: 12px;
+}
+
+/* Round heading */
+.prm-round__title {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Timeline list */
+.prm-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Timeline step */
+.prm-step {
+    position: relative;
+    padding: 0 0 16px 26px;
+}
+
+/* Step dot */
+.prm-step::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 12px;
+    height: 12px;
+    background: var(--border-color);
+    border-radius: 50%;
+}
+
+/* Step connector line */
+.prm-step::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 0;
+    left: 9px;
+    width: 2px;
+    background: var(--border-color);
+}
+
+/* No connector after the last step */
+.prm-step:last-child::after {
+    display: none;
+}
+
+/* Approved dot */
+.prm-step--approved::before {
+    background: var(--success);
+}
+
+/* Rejected dot */
+.prm-step--rejected::before {
+    background: var(--danger);
+}
+
+/* Returned dot */
+.prm-step--returned::before {
+    background: var(--warning);
+}
+
+/* Active (in review) dot */
+.prm-step--active::before {
+    background: var(--info);
+}
+
+/* Step title row */
+.prm-step__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Level name */
+.prm-step__level {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Reviewer and date */
+.prm-step__meta {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Reviewer remarks */
+.prm-step__remarks {
+    margin: 6px 0 0;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    background: var(--background);
+    border-radius: 8px;
+    white-space: pre-wrap;
+}
+
+/* ---------- Activity log ---------- */
+
+/* Log list */
+.prm-log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Log entry */
+.prm-log li {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Last log entry */
+.prm-log li:last-child {
+    border-bottom: 0;
+}
+
+/* Log time */
+.prm-log__when {
+    flex: 0 0 160px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Log text */
+.prm-log__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ---------- Toasts ---------- */
+
+/* Toast stack */
+.prm-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Toast */
+.prm-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--surface);
+    background: var(--text-primary);
+    border-radius: 10px;
+}
+
+/* Success toast */
+.prm-toast--success {
+    background: var(--success);
+}
+
+/* Error toast */
+.prm-toast--error {
+    background: var(--danger);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    /* Stats wrap to three columns */
+    .prm-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Facts use two columns */
+    .prm-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+    /* Compact page padding on phones */
+    .prm-page {
+        padding: 16px;
+    }
+
+    /* Header action fills the width */
+    .prm-header .prm-btn {
+        width: 100%;
+    }
+
+    /* Stats use two columns */
+    .prm-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Filters stack */
+    .prm-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Filter controls fill the width */
+    .prm-toolbar .prm-select,
+    .prm-toolbar .prm-btn {
+        width: 100%;
+    }
+
+    /* Date filters fill the width */
+    .prm-date-filter {
+        justify-content: space-between;
+    }
+
+    .prm-date-filter .prm-input {
+        flex: 1 1 0;
+    }
+
+    /* Form and facts become a single column */
+    .prm-grid,
+    .prm-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Main table turns into stacked cards */
+    .prm-table thead {
+        display: none;
+    }
+
+    /* Every table part becomes a block */
+    .prm-table,
+    .prm-table tbody,
+    .prm-table tr,
+    .prm-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* One card per request */
+    .prm-table tr {
+        padding: 8px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* First card needs no divider */
+    .prm-table tr:first-child {
+        border-top: 0;
+    }
+
+    /* Label on the left, value on the right */
+    .prm-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        border-top: 0;
+    }
+
+    /* Column name pulled from data-label */
+    .prm-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 90px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    /* Loading and empty messages stay centred */
+    .prm-table td.prm-empty {
+        display: block;
+    }
+
+    /* Title cell uses the full width */
+    .prm-main {
+        min-width: 0;
+        max-width: none;
+    }
+
+    /* Modals use the full screen */
+    .prm-modal {
+        padding: 0;
+    }
+
+    /* Dialogs fill the viewport */
+    .prm-modal__dialog,
+    .prm-modal__dialog--wide {
+        max-width: 100%;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    /* Confirmation dialog keeps its compact size */
+    .prm-modal__dialog--small {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    /* Confirmation overlay stays centred with a gutter */
+    .prm-modal--top {
+        padding: 16px;
+    }
+
+    /* Footer buttons share the row */
+    .prm-modal__footer .prm-btn {
+        flex: 1 1 auto;
+    }
+
+    /* Log entries stack */
+    .prm-log li {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    /* Pagination stacks */
+    .prm-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Pagination controls spread out */
+    .prm-pagination__controls {
+        justify-content: space-between;
+    }
+
+    /* Toasts span the width */
+    .prm-toasts {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+    }
+
+    /* Toast fills the stack */
+    .prm-toast {
+        max-width: none;
+    }
+
+}
