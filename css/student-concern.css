@@ -1,0 +1,1261 @@
+/* ==========================================================================
+   Student Concern module
+   Prefix: scn-
+   Uses only the global design tokens (no hardcoded colors).
+   ========================================================================== */
+
+/* Respect the hidden attribute on every module element */
+.scn-page [hidden] {
+    display: none !important;
+}
+
+/* Module wrapper */
+.scn-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* Lock page scroll while a modal is open */
+body.scn-lock {
+    overflow: hidden;
+}
+
+/* ---------- Page header ---------- */
+
+/* Header row */
+.scn-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Page title */
+.scn-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Page subtitle */
+.scn-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Summary cards ---------- */
+
+/* Stats grid */
+.scn-stats {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Single stat card */
+.scn-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Stat label */
+.scn-stat__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Stat number */
+.scn-stat__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ---------- Cards ---------- */
+
+/* White content container */
+.scn-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- View tabs ---------- */
+
+/* Tab row */
+.scn-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Single tab */
+.scn-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+/* Tab hover */
+.scn-tab:hover {
+    color: var(--text-primary);
+}
+
+/* Active tab */
+.scn-tab.is-active {
+    font-weight: 600;
+    color: var(--color2);
+    border-bottom-color: var(--color2);
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Search and filter row */
+.scn-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Search wrapper */
+.scn-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Search icon */
+.scn-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Search input spacing for the icon */
+.scn-search .scn-input {
+    padding-left: 36px;
+}
+
+/* Date range group */
+.scn-daterange {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Date range separator */
+.scn-daterange span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Date inputs in the toolbar stay compact */
+.scn-daterange .scn-input {
+    width: 150px;
+}
+
+/* Inline checkbox filter */
+.scn-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* Checkbox accent follows the brand color */
+.scn-check input,
+.scn-check-row input {
+    accent-color: var(--color2);
+}
+
+/* ---------- Form controls ---------- */
+
+/* Text inputs and textareas */
+.scn-input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Select boxes */
+.scn-select {
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Selects inside forms fill their column */
+.scn-field .scn-select {
+    width: 100%;
+}
+
+/* Focus state */
+.scn-input:focus,
+.scn-select:focus {
+    border-color: var(--color2);
+}
+
+/* Keyboard focus ring */
+.scn-btn:focus-visible,
+.scn-icon-btn:focus-visible,
+.scn-tab:focus-visible,
+.scn-link:focus-visible,
+.scn-input:focus-visible,
+.scn-select:focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Invalid state */
+.scn-input.is-invalid,
+.scn-select.is-invalid {
+    border-color: var(--danger);
+}
+
+/* Textareas resize vertically only */
+textarea.scn-input {
+    resize: vertical;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Base button */
+.scn-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Disabled button */
+.scn-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Compact button used in rows and panels */
+.scn-btn--sm {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Primary (purple) button */
+.scn-btn--primary {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* Primary hover */
+.scn-btn--primary:hover:not(:disabled) {
+    background: var(--color1);
+}
+
+/* Outlined button */
+.scn-btn--outline {
+    color: var(--text-primary);
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Outlined hover */
+.scn-btn--outline:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Icon-only button */
+.scn-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Icon button hover */
+.scn-icon-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+/* Text-style button used for ticket subjects */
+.scn-link {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Subject hover */
+.scn-link:hover {
+    color: var(--color2);
+}
+
+/* ---------- Status, priority and flag pills ---------- */
+
+/* Base pill */
+.scn-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Status: open */
+.scn-pill--open {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Status: in progress */
+.scn-pill--in_progress {
+    color: var(--color2);
+    background: var(--color3);
+}
+
+/* Status: awaiting response */
+.scn-pill--awaiting_response {
+    color: color-mix(in srgb, var(--warning) 65%, var(--text-primary));
+    background: color-mix(in srgb, var(--warning) 18%, var(--surface));
+}
+
+/* Status: resolved */
+.scn-pill--resolved {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* Status: closed */
+.scn-pill--closed {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Status: reopened */
+.scn-pill--reopened {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--accent) 28%, var(--surface));
+}
+
+/* Priority: low */
+.scn-pill--low {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Priority: normal */
+.scn-pill--normal {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Priority: high */
+.scn-pill--high {
+    color: color-mix(in srgb, var(--warning) 65%, var(--text-primary));
+    background: color-mix(in srgb, var(--warning) 18%, var(--surface));
+}
+
+/* Priority: urgent and overdue flag */
+.scn-pill--urgent,
+.scn-pill--overdue {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* Confidential flag */
+.scn-pill--confidential {
+    color: var(--color2);
+    background: var(--color3);
+}
+
+/* Group of pills */
+.scn-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Ticket table ---------- */
+
+/* Table card clips its rounded corners */
+.scn-table-card {
+    overflow: hidden;
+}
+
+/* Horizontal scroll container for small screens */
+.scn-table-wrap {
+    overflow-x: auto;
+}
+
+/* Table */
+.scn-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Header and body cells */
+.scn-table th,
+.scn-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Header cells */
+.scn-table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-top: 0;
+    white-space: nowrap;
+}
+
+/* Row hover */
+.scn-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Actions column */
+.scn-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Ticket reference */
+.scn-ref {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color2);
+    white-space: nowrap;
+}
+
+/* Subject cell */
+.scn-cell-subject {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 200px;
+    max-width: 340px;
+}
+
+/* Lock icon beside confidential subjects */
+.scn-lockicon {
+    font-size: 12px;
+    color: var(--color2);
+}
+
+/* Secondary cell text */
+.scn-muted {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ---------- Empty and error states ---------- */
+
+/* Message block */
+.scn-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Empty state heading */
+.scn-empty strong {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+/* Error variant */
+.scn-empty--error strong {
+    color: var(--danger);
+}
+
+/* ---------- Pagination ---------- */
+
+/* Pagination bar */
+.scn-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+/* Record count text */
+.scn-pagination__info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Previous / next group */
+.scn-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Current page label */
+.scn-pagination__page {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* ---------- Modals ---------- */
+
+/* Overlay (hidden by default) */
+.scn-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+/* Prompt modal sits above the details modal */
+.scn-modal--top {
+    z-index: 1100;
+}
+
+/* Open state */
+.scn-modal.is-open {
+    display: flex;
+}
+
+/* Dialog */
+.scn-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 32px);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Wide dialog for the details view */
+.scn-modal__dialog--wide {
+    max-width: 860px;
+}
+
+/* Small dialog for prompts */
+.scn-modal__dialog--small {
+    max-width: 440px;
+}
+
+/* Modal header */
+.scn-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal title */
+.scn-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal scrolling body */
+.scn-modal__body {
+    flex: 1 1 auto;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Form fills the dialog so the body can scroll */
+.scn-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Modal footer */
+.scn-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Form layout ---------- */
+
+/* Two-column grid */
+.scn-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Field wrapper */
+.scn-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field spanning both columns */
+.scn-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Field label */
+.scn-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Checkbox row with explanation text */
+.scn-field .scn-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* Required marker */
+.scn-req {
+    color: var(--danger);
+}
+
+/* Inline validation message */
+.scn-error {
+    min-height: 0;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* Helper text */
+.scn-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Details modal ---------- */
+
+/* Section title */
+.scn-section-title {
+    margin: 24px 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* First section needs no top gap */
+.scn-detail__head + .scn-section-title {
+    margin-top: 20px;
+}
+
+/* Detail heading block */
+.scn-detail__head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Detail subject */
+.scn-detail__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Multi-line text */
+.scn-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Facts grid */
+.scn-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Single fact */
+.scn-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Fact label */
+.scn-info__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Fact value */
+.scn-info__value {
+    font-size: 14px;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+/* Boxed panel for staff controls and notices */
+.scn-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Panel heading */
+.scn-panel__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* One control row inside a panel */
+.scn-panel__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Control label in a panel row */
+.scn-panel__label {
+    flex: 0 0 110px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Selects in a panel row grow to fill the space */
+.scn-panel__row .scn-select {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+/* Group of action buttons */
+.scn-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Attachments ---------- */
+
+/* File list */
+.scn-files {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Single file row */
+.scn-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* File text block */
+.scn-file__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+/* File name */
+.scn-file__text strong {
+    word-break: break-all;
+}
+
+/* File meta line */
+.scn-file__meta {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* File buttons */
+.scn-file__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* ---------- Conversation ---------- */
+
+/* Message list */
+.scn-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Single message */
+.scn-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Message from staff */
+.scn-msg--staff {
+    background: var(--background);
+}
+
+/* Message written by the signed-in user */
+.scn-msg--own {
+    background: color-mix(in srgb, var(--color3) 55%, var(--surface));
+    border-color: var(--color3);
+}
+
+/* Internal staff note */
+.scn-msg--internal {
+    background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+    border-color: var(--warning);
+    border-style: dashed;
+}
+
+/* Message header line */
+.scn-msg__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+/* Message time pushed to the end */
+.scn-msg__time {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Small tag beside a sender name */
+.scn-tag {
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Internal tag */
+.scn-tag--internal {
+    color: color-mix(in srgb, var(--warning) 65%, var(--text-primary));
+    background: color-mix(in srgb, var(--warning) 22%, var(--surface));
+}
+
+/* ---------- Reply form ---------- */
+
+/* Reply form */
+.scn-reply {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+/* Reply or internal note switch */
+.scn-seg {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* Switch option */
+.scn-seg label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Selected switch option */
+.scn-seg label:has(input:checked) {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* Radio inputs are replaced by the highlighted label */
+.scn-seg input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Reply buttons */
+.scn-reply__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ---------- Status timeline ---------- */
+
+/* Timeline list */
+.scn-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0 0 0 18px;
+    list-style: none;
+    border-left: 2px solid var(--border-color);
+}
+
+/* Timeline entry */
+.scn-timeline__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+/* Timeline dot */
+.scn-timeline__item::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: -25px;
+    width: 10px;
+    height: 10px;
+    background: var(--color2);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+}
+
+/* Timeline time */
+.scn-timeline__time {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Toasts ---------- */
+
+/* Toast stack */
+.scn-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Toast */
+.scn-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--surface);
+    background: var(--text-primary);
+    border-radius: 10px;
+}
+
+/* Success toast */
+.scn-toast--success {
+    background: var(--success);
+}
+
+/* Error toast */
+.scn-toast--error {
+    background: var(--danger);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    /* Stats wrap to three columns */
+    .scn-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Facts use two columns */
+    .scn-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+    /* Compact page padding on phones */
+    .scn-page {
+        padding: 16px;
+    }
+
+    /* Stats use two columns */
+    .scn-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Header action fills the width */
+    .scn-header .scn-btn {
+        width: 100%;
+    }
+
+    /* Filters stack */
+    .scn-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Filter controls fill the width */
+    .scn-toolbar .scn-select,
+    .scn-daterange,
+    .scn-daterange .scn-input {
+        width: 100%;
+    }
+
+    /* Form and facts become a single column */
+    .scn-grid-2,
+    .scn-info {
+        grid-template-columns: 1fr;
+    }
+
+    /* Table turns into stacked cards */
+    .scn-table thead {
+        display: none;
+    }
+
+    /* Every table part becomes a block */
+    .scn-table,
+    .scn-table tbody,
+    .scn-table tr,
+    .scn-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* One card per ticket */
+    .scn-table tr {
+        padding: 8px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* First card needs no divider */
+    .scn-table tr:first-child {
+        border-top: 0;
+    }
+
+    /* Label on the left, value on the right */
+    .scn-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        border-top: 0;
+        box-sizing: border-box;
+    }
+
+    /* Column name pulled from data-label */
+    .scn-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 90px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    /* Subject cell uses the full width */
+    .scn-cell-subject {
+        min-width: 0;
+        max-width: none;
+    }
+
+    /* Actions cell keeps its button on the right */
+    .scn-table td.scn-col-actions {
+        justify-content: flex-end;
+    }
+
+    /* Modals use the full screen */
+    .scn-modal {
+        padding: 0;
+    }
+
+    /* Dialogs fill the viewport */
+    .scn-modal__dialog,
+    .scn-modal__dialog--wide {
+        max-width: 100%;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    /* Prompt dialog keeps its compact size */
+    .scn-modal__dialog--small {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    /* Prompt overlay stays centred with a gutter */
+    .scn-modal--top {
+        padding: 16px;
+    }
+
+    /* Footer buttons share the row */
+    .scn-modal__footer .scn-btn {
+        flex: 1 1 auto;
+    }
+
+    /* Panel labels sit above their controls */
+    .scn-panel__label {
+        flex: 1 1 100%;
+    }
+
+    /* File rows stack their buttons under the name */
+    .scn-file {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Pagination stacks */
+    .scn-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Pagination controls spread out */
+    .scn-pagination__controls {
+        justify-content: space-between;
+    }
+
+}
