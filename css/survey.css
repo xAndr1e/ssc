@@ -1,0 +1,1472 @@
+/* ==========================================================================
+   Survey module
+   Prefix: svy-
+   Uses only the global design tokens (no hardcoded colors).
+   ========================================================================== */
+
+/* Respect the hidden attribute on every module element */
+.svy-page [hidden] {
+    display: none !important;
+}
+
+/* Module wrapper */
+.svy-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* Lock page scroll while a modal is open */
+body.svy-lock {
+    overflow: hidden;
+}
+
+/* ---------- Page header ---------- */
+
+/* Header row */
+.svy-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Page title */
+.svy-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Page subtitle */
+.svy-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Summary cards ---------- */
+
+/* Stats grid adapts to the number of cards */
+.svy-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+/* Single stat card */
+.svy-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Stat label */
+.svy-stat__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Stat number */
+.svy-stat__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ---------- Cards ---------- */
+
+/* White content container */
+.svy-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- Tabs ---------- */
+
+/* Tab row */
+.svy-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Single tab */
+.svy-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+/* Tab hover */
+.svy-tab:hover {
+    color: var(--text-primary);
+}
+
+/* Active tab */
+.svy-tab.is-active {
+    font-weight: 600;
+    color: var(--color2);
+    border-bottom-color: var(--color2);
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Search and filter row */
+.svy-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Search wrapper */
+.svy-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Search icon */
+.svy-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Search input spacing for the icon */
+.svy-search .svy-input {
+    padding-left: 36px;
+}
+
+/* Date range group */
+.svy-daterange {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Date range separator */
+.svy-daterange span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Date inputs in the toolbar stay compact */
+.svy-daterange .svy-input {
+    width: 150px;
+}
+
+/* ---------- Form controls ---------- */
+
+/* Text inputs and textareas */
+.svy-input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Select boxes */
+.svy-select {
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Selects inside forms fill their column */
+.svy-field .svy-select {
+    width: 100%;
+}
+
+/* Focus state */
+.svy-input:focus,
+.svy-select:focus {
+    border-color: var(--color2);
+}
+
+/* Keyboard focus ring */
+.svy-btn:focus-visible,
+.svy-icon-btn:focus-visible,
+.svy-tab:focus-visible,
+.svy-link:focus-visible,
+.svy-input:focus-visible,
+.svy-select:focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Invalid state */
+.svy-input.is-invalid,
+.svy-select.is-invalid {
+    border-color: var(--danger);
+}
+
+/* Disabled controls */
+.svy-input:disabled,
+.svy-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Textareas resize vertically only */
+textarea.svy-input {
+    resize: vertical;
+}
+
+/* Checkbox and radio accents follow the brand color */
+.svy-check-row input,
+.svy-choice input,
+.svy-rating input {
+    accent-color: var(--color2);
+}
+
+/* ---------- Buttons ---------- */
+
+/* Base button */
+.svy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Disabled button */
+.svy-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Compact button used in rows and panels */
+.svy-btn--sm {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Primary (purple) button */
+.svy-btn--primary {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* Primary hover */
+.svy-btn--primary:hover:not(:disabled) {
+    background: var(--color1);
+}
+
+/* Outlined button */
+.svy-btn--outline {
+    color: var(--text-primary);
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Outlined hover */
+.svy-btn--outline:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Destructive button */
+.svy-btn--danger {
+    color: var(--danger);
+    background: var(--surface);
+    border-color: var(--danger);
+}
+
+/* Destructive hover */
+.svy-btn--danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+/* Confirm button turns red for risky actions */
+.svy-btn--primary.is-danger {
+    background: var(--danger);
+}
+
+/* Icon-only button */
+.svy-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Icon button hover */
+.svy-icon-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+/* Icon button disabled */
+.svy-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Text-style button used for survey titles */
+.svy-link {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Title hover */
+.svy-link:hover {
+    color: var(--color2);
+}
+
+/* ---------- Pills ---------- */
+
+/* Base pill */
+.svy-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Status: draft */
+.svy-pill--draft {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Status: published */
+.svy-pill--published {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* Availability: scheduled */
+.svy-pill--scheduled {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Availability: expired */
+.svy-pill--expired {
+    color: color-mix(in srgb, var(--warning) 65%, var(--text-primary));
+    background: color-mix(in srgb, var(--warning) 18%, var(--surface));
+}
+
+/* Status: closed */
+.svy-pill--closed {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* Status: archived */
+.svy-pill--archived {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--accent) 28%, var(--surface));
+}
+
+/* Flag: anonymous */
+.svy-pill--anonymous {
+    color: var(--color2);
+    background: var(--color3);
+}
+
+/* Flag: already answered */
+.svy-pill--done {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* Group of pills */
+.svy-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Survey table ---------- */
+
+/* Table card clips its rounded corners */
+.svy-table-card {
+    overflow: hidden;
+}
+
+/* Horizontal scroll container for small screens */
+.svy-table-wrap {
+    overflow-x: auto;
+}
+
+/* Table */
+.svy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Header and body cells */
+.svy-table th,
+.svy-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Header cells */
+.svy-table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-top: 0;
+    white-space: nowrap;
+}
+
+/* Row hover */
+.svy-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Actions column */
+.svy-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Buttons side by side in the actions cell */
+.svy-col-actions .svy-actions {
+    justify-content: flex-end;
+}
+
+/* Title cell */
+.svy-cell-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 200px;
+    max-width: 340px;
+}
+
+/* Secondary cell text */
+.svy-muted {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ---------- Empty and error states ---------- */
+
+/* Message block */
+.svy-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Empty state heading */
+.svy-empty strong {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+/* Error variant */
+.svy-empty--error strong {
+    color: var(--danger);
+}
+
+/* Empty message inside the card grid spans every column */
+.svy-cards .svy-empty {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- Available survey cards ---------- */
+
+/* Card grid */
+.svy-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+/* Single survey card */
+.svy-survey-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Survey card title */
+.svy-survey-card__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Survey card description */
+.svy-survey-card__desc {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    word-break: break-word;
+}
+
+/* Survey card facts */
+.svy-survey-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Survey card footer */
+.svy-survey-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Pagination ---------- */
+
+/* Pagination bar */
+.svy-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+/* Record count text */
+.svy-pagination__info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Previous / next group */
+.svy-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Current page label */
+.svy-pagination__page {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* ---------- Modals ---------- */
+
+/* Overlay (hidden by default) */
+.svy-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+/* Dialogs opened from the builder sit above it */
+.svy-modal--raised {
+    z-index: 1100;
+}
+
+/* Confirmation prompt sits above everything */
+.svy-modal--top {
+    z-index: 1200;
+}
+
+/* Open state */
+.svy-modal.is-open {
+    display: flex;
+}
+
+/* Dialog */
+.svy-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 32px);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Wide dialog for the builder and results */
+.svy-modal__dialog--wide {
+    max-width: 900px;
+}
+
+/* Small dialog for prompts */
+.svy-modal__dialog--small {
+    max-width: 440px;
+}
+
+/* Modal header */
+.svy-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal title */
+.svy-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal scrolling body */
+.svy-modal__body {
+    flex: 1 1 auto;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Form fills the dialog so the body can scroll */
+.svy-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Modal footer */
+.svy-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Form layout ---------- */
+
+/* Two-column grid */
+.svy-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Field wrapper */
+.svy-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field spanning both columns */
+.svy-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Field label */
+.svy-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Checkbox row with explanation text */
+.svy-field .svy-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* Required marker */
+.svy-req {
+    color: var(--danger);
+}
+
+/* Inline validation message */
+.svy-error {
+    min-height: 0;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* Helper text */
+.svy-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Builder and details ---------- */
+
+/* Section title */
+.svy-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 24px 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Heading block */
+.svy-detail__head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Detail title */
+.svy-detail__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Multi-line text */
+.svy-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Facts grid */
+.svy-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Single fact */
+.svy-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Fact label */
+.svy-info__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Fact value */
+.svy-info__value {
+    font-size: 14px;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+/* Boxed panel for actions and notices */
+.svy-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Panel heading */
+.svy-panel__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Group of action buttons */
+.svy-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Notice box */
+.svy-notice {
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    background: color-mix(in srgb, var(--info) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--info) 35%, var(--surface));
+    border-radius: 10px;
+}
+
+/* Notice for locked or restricted content */
+.svy-notice--warning {
+    background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+    border-color: var(--warning);
+}
+
+/* ---------- Question list in the builder ---------- */
+
+/* List of questions */
+.svy-qlist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Single question row */
+.svy-qitem {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Question number */
+.svy-qitem__num {
+    flex: 0 0 auto;
+    min-width: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color2);
+}
+
+/* Question text block */
+.svy-qitem__main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* Question text */
+.svy-qitem__text {
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+/* Question meta line */
+.svy-qitem__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Question option preview */
+.svy-qitem__opts {
+    font-size: 12px;
+    color: var(--text-muted);
+    word-break: break-word;
+}
+
+/* Question buttons */
+.svy-qitem__actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+/* Small tag */
+.svy-tag {
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Required tag */
+.svy-tag--required {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+/* ---------- Answering form and preview ---------- */
+
+/* Survey intro block */
+.svy-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+/* Question group */
+.svy-question {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Question label line */
+.svy-question__label {
+    display: flex;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Question number */
+.svy-question__num {
+    color: var(--color2);
+}
+
+/* Question inputs */
+.svy-question__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Radio and checkbox choice */
+.svy-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Selected choice */
+.svy-choice:has(input:checked) {
+    background: var(--color3);
+    border-color: var(--color2);
+}
+
+/* Rating scale */
+.svy-rating {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Rating option */
+.svy-rating label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Selected rating */
+.svy-rating label:has(input:checked) {
+    color: var(--surface);
+    background: var(--color2);
+    border-color: var(--color2);
+}
+
+/* Rating radios are replaced by the highlighted label */
+.svy-rating input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Keyboard focus on a rating option */
+.svy-rating label:has(input:focus-visible) {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Success state after submitting */
+.svy-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 32px 16px;
+    text-align: center;
+}
+
+/* Success icon */
+.svy-success i {
+    font-size: 40px;
+    color: var(--success);
+}
+
+/* Success heading */
+.svy-success h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* ---------- Results ---------- */
+
+/* Result summary cards */
+.svy-result-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+/* Result block for one question */
+.svy-result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Result question heading */
+.svy-result__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Result question text */
+.svy-result__text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+/* Average rating */
+.svy-avg {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color2);
+}
+
+/* Bar rows */
+.svy-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* One bar row */
+.svy-bar-row {
+    display: grid;
+    grid-template-columns: minmax(80px, 200px) 1fr 90px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+/* Bar label */
+.svy-bar-row__label {
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+/* Bar track */
+.svy-bar-row__track {
+    height: 10px;
+    overflow: hidden;
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Bar fill (width is set inline from the data) */
+.svy-bar-row__fill {
+    display: block;
+    height: 100%;
+    background: var(--color2);
+    border-radius: 999px;
+}
+
+/* Bar value */
+.svy-bar-row__value {
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+/* Text answers */
+.svy-textlist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* One text answer */
+.svy-textlist li {
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--background);
+    border-radius: 8px;
+}
+
+/* ---------- Activity log ---------- */
+
+/* Timeline list */
+.svy-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0 0 0 18px;
+    list-style: none;
+    border-left: 2px solid var(--border-color);
+}
+
+/* Timeline entry */
+.svy-timeline__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+/* Timeline dot */
+.svy-timeline__item::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: -25px;
+    width: 10px;
+    height: 10px;
+    background: var(--color2);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+}
+
+/* Timeline time */
+.svy-timeline__time {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Toasts ---------- */
+
+/* Toast stack */
+.svy-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Toast */
+.svy-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--surface);
+    background: var(--text-primary);
+    border-radius: 10px;
+}
+
+/* Success toast */
+.svy-toast--success {
+    background: var(--success);
+}
+
+/* Error toast */
+.svy-toast--error {
+    background: var(--danger);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    /* Facts use two columns */
+    .svy-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+    /* Compact page padding on phones */
+    .svy-page {
+        padding: 16px;
+    }
+
+    /* Stats use two columns */
+    .svy-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Header action fills the width */
+    .svy-header .svy-btn {
+        width: 100%;
+    }
+
+    /* Filters stack */
+    .svy-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Filter controls fill the width */
+    .svy-toolbar .svy-select,
+    .svy-daterange,
+    .svy-daterange .svy-input {
+        width: 100%;
+    }
+
+    /* Form, facts and result cards become a single column */
+    .svy-grid-2,
+    .svy-info,
+    .svy-result-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* Survey cards use the full width */
+    .svy-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* Table turns into stacked cards */
+    .svy-table thead {
+        display: none;
+    }
+
+    /* Every table part becomes a block */
+    .svy-table,
+    .svy-table tbody,
+    .svy-table tr,
+    .svy-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* One card per survey */
+    .svy-table tr {
+        padding: 8px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* First card needs no divider */
+    .svy-table tr:first-child {
+        border-top: 0;
+    }
+
+    /* Label on the left, value on the right */
+    .svy-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        border-top: 0;
+        box-sizing: border-box;
+    }
+
+    /* Column name pulled from data-label */
+    .svy-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 90px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    /* Title cell uses the full width */
+    .svy-cell-title {
+        min-width: 0;
+        max-width: none;
+        align-items: flex-end;
+    }
+
+    /* Actions cell keeps its buttons on the right */
+    .svy-table td.svy-col-actions {
+        justify-content: flex-end;
+    }
+
+    /* Modals use the full screen */
+    .svy-modal {
+        padding: 0;
+    }
+
+    /* Dialogs fill the viewport */
+    .svy-modal__dialog,
+    .svy-modal__dialog--wide {
+        max-width: 100%;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    /* Prompt dialog keeps its compact size */
+    .svy-modal__dialog--small {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    /* Prompt overlay stays centred with a gutter */
+    .svy-modal--top {
+        padding: 16px;
+    }
+
+    /* Footer buttons share the row */
+    .svy-modal__footer .svy-btn {
+        flex: 1 1 auto;
+    }
+
+    /* Question rows stack their buttons under the text */
+    .svy-qitem {
+        flex-wrap: wrap;
+    }
+
+    /* Question buttons align left under the text */
+    .svy-qitem__actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    /* Bar rows stack label above the bar */
+    .svy-bar-row {
+        grid-template-columns: 1fr 70px;
+    }
+
+    /* Label spans the first row */
+    .svy-bar-row__label {
+        grid-column: 1 / -1;
+    }
+
+    /* Pagination stacks */
+    .svy-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Pagination controls spread out */
+    .svy-pagination__controls {
+        justify-content: space-between;
+    }
+
+}
