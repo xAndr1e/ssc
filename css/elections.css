@@ -1,0 +1,1434 @@
+/* ==========================================================================
+   Elections module
+   Prefix: elc-
+   Uses only the global design tokens (no hardcoded colors).
+   ========================================================================== */
+
+/* Respect the hidden attribute on every module element */
+.elc-page [hidden] {
+    display: none !important;
+}
+
+/* Module wrapper */
+.elc-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* Lock page scroll while a modal is open */
+body.elc-lock {
+    overflow: hidden;
+}
+
+/* ---------- Page header ---------- */
+
+/* Header row */
+.elc-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Page title */
+.elc-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Page subtitle */
+.elc-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Summary cards ---------- */
+
+/* Stats grid adapts to the number of cards */
+.elc-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+/* Single stat card */
+.elc-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Stat label */
+.elc-stat__label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Stat number */
+.elc-stat__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ---------- Cards ---------- */
+
+/* White content container */
+.elc-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* ---------- Toolbar ---------- */
+
+/* Search and filter row */
+.elc-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Search wrapper */
+.elc-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Search icon */
+.elc-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Search input spacing for the icon */
+.elc-search .elc-input {
+    padding-left: 36px;
+}
+
+/* ---------- Form controls ---------- */
+
+/* Text inputs and textareas */
+.elc-input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Select boxes */
+.elc-select {
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Selects inside forms fill their column */
+.elc-field .elc-select {
+    width: 100%;
+}
+
+/* Focus state */
+.elc-input:focus,
+.elc-select:focus {
+    border-color: var(--color2);
+}
+
+/* Keyboard focus ring */
+.elc-btn:focus-visible,
+.elc-icon-btn:focus-visible,
+.elc-link:focus-visible,
+.elc-subtab:focus-visible,
+.elc-input:focus-visible,
+.elc-select:focus-visible {
+    outline: 2px solid var(--color2);
+    outline-offset: 2px;
+}
+
+/* Invalid state */
+.elc-input.is-invalid,
+.elc-select.is-invalid {
+    border-color: var(--danger);
+}
+
+/* Disabled controls */
+.elc-input:disabled,
+.elc-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Textareas resize vertically only */
+textarea.elc-input {
+    resize: vertical;
+}
+
+/* Checkbox and radio accents follow the brand color */
+.elc-check-row input,
+.elc-cand input,
+.elc-abstain input {
+    accent-color: var(--color2);
+}
+
+/* ---------- Buttons ---------- */
+
+/* Base button */
+.elc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Disabled button */
+.elc-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Compact button used in rows and panels */
+.elc-btn--sm {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Primary (purple) button */
+.elc-btn--primary {
+    color: var(--surface);
+    background: var(--color2);
+}
+
+/* Primary hover */
+.elc-btn--primary:hover:not(:disabled) {
+    background: var(--color1);
+}
+
+/* Outlined button */
+.elc-btn--outline {
+    color: var(--text-primary);
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Outlined hover */
+.elc-btn--outline:hover:not(:disabled) {
+    background: var(--background);
+}
+
+/* Destructive button */
+.elc-btn--danger {
+    color: var(--danger);
+    background: var(--surface);
+    border-color: var(--danger);
+}
+
+/* Destructive hover */
+.elc-btn--danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+/* Confirm button turns red for risky actions */
+.elc-btn--primary.is-danger {
+    background: var(--danger);
+}
+
+/* Icon-only button */
+.elc-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Icon button hover */
+.elc-icon-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+/* Icon button disabled */
+.elc-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Text-style button used for election titles */
+.elc-link {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Title hover */
+.elc-link:hover {
+    color: var(--color2);
+}
+
+/* ---------- Pills ---------- */
+
+/* Base pill */
+.elc-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Status: draft and pending */
+.elc-pill--draft,
+.elc-pill--pending {
+    color: var(--text-secondary);
+    background: var(--background);
+}
+
+/* Status: upcoming */
+.elc-pill--upcoming {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, var(--surface));
+}
+
+/* Status: ongoing and approved */
+.elc-pill--ongoing,
+.elc-pill--approved,
+.elc-pill--done {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+}
+
+/* Status: closed */
+.elc-pill--closed {
+    color: color-mix(in srgb, var(--warning) 65%, var(--text-primary));
+    background: color-mix(in srgb, var(--warning) 18%, var(--surface));
+}
+
+/* Status: completed */
+.elc-pill--completed {
+    color: var(--color2);
+    background: var(--color3);
+}
+
+/* Status: cancelled, rejected and withdrawn */
+.elc-pill--cancelled,
+.elc-pill--rejected,
+.elc-pill--withdrawn,
+.elc-pill--revoked,
+.elc-pill--ineligible {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+/* Group of pills */
+.elc-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Election table ---------- */
+
+/* Table card clips its rounded corners */
+.elc-table-card {
+    overflow: hidden;
+}
+
+/* Horizontal scroll container for small screens */
+.elc-table-wrap {
+    overflow-x: auto;
+}
+
+/* Table */
+.elc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Header and body cells */
+.elc-table th,
+.elc-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Header cells */
+.elc-table th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-top: 0;
+    white-space: nowrap;
+}
+
+/* Row hover */
+.elc-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* Actions column */
+.elc-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Title cell */
+.elc-cell-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 200px;
+    max-width: 320px;
+}
+
+/* Secondary cell text */
+.elc-muted {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ---------- Empty and error states ---------- */
+
+/* Message block */
+.elc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Empty state heading */
+.elc-empty strong {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+/* Error variant */
+.elc-empty--error strong {
+    color: var(--danger);
+}
+
+/* ---------- Pagination ---------- */
+
+/* Pagination bar */
+.elc-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+/* Record count text */
+.elc-pagination__info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Previous / next group */
+.elc-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Current page label */
+.elc-pagination__page {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* ---------- Modals ---------- */
+
+/* Overlay (hidden by default) */
+.elc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: color-mix(in srgb, var(--text-primary) 55%, transparent);
+}
+
+/* Dialogs opened from the details view sit above it */
+.elc-modal--raised {
+    z-index: 1100;
+}
+
+/* Confirmation prompt sits above everything */
+.elc-modal--top {
+    z-index: 1200;
+}
+
+/* Open state */
+.elc-modal.is-open {
+    display: flex;
+}
+
+/* Dialog */
+.elc-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 32px);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Wide dialog for details, ballot and results */
+.elc-modal__dialog--wide {
+    max-width: 920px;
+}
+
+/* Small dialog for prompts */
+.elc-modal__dialog--small {
+    max-width: 440px;
+}
+
+/* Modal header */
+.elc-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal title */
+.elc-modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Modal scrolling body */
+.elc-modal__body {
+    flex: 1 1 auto;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Form fills the dialog so the body can scroll */
+.elc-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Modal footer */
+.elc-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---------- Form layout ---------- */
+
+/* Two-column grid */
+.elc-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Field wrapper */
+.elc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Field spanning both columns */
+.elc-field--full {
+    grid-column: 1 / -1;
+}
+
+/* Field label */
+.elc-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Checkbox row with explanation text */
+.elc-field .elc-check-row,
+.elc-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* Required marker */
+.elc-req {
+    color: var(--danger);
+}
+
+/* Inline validation message */
+.elc-error {
+    min-height: 0;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* Helper text */
+.elc-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Details view ---------- */
+
+/* Heading block */
+.elc-detail__head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Detail title */
+.elc-detail__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Multi-line text */
+.elc-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Facts grid */
+.elc-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Single fact */
+.elc-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Fact label */
+.elc-info__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Fact value */
+.elc-info__value {
+    font-size: 14px;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+/* Boxed panel for actions and notices */
+.elc-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Panel heading */
+.elc-panel__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Group of action buttons */
+.elc-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Notice box */
+.elc-notice {
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    background: color-mix(in srgb, var(--info) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--info) 35%, var(--surface));
+    border-radius: 10px;
+}
+
+/* Notice for locked or restricted content */
+.elc-notice--warning {
+    background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+    border-color: var(--warning);
+}
+
+/* Notice for a good outcome */
+.elc-notice--success {
+    background: color-mix(in srgb, var(--success) 10%, var(--surface));
+    border-color: var(--success);
+}
+
+/* Section tabs inside the details view */
+.elc-subtabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 24px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Single section tab */
+.elc-subtab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+/* Section tab hover */
+.elc-subtab:hover {
+    color: var(--text-primary);
+}
+
+/* Active section tab */
+.elc-subtab.is-active {
+    font-weight: 600;
+    color: var(--color2);
+    border-bottom-color: var(--color2);
+}
+
+/* Section content */
+.elc-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+}
+
+/* Section toolbar */
+.elc-section__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Positions and candidates ---------- */
+
+/* List of rows */
+.elc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Single row */
+.elc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Row text block */
+.elc-item__main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 4px;
+    min-width: 0;
+}
+
+/* Row title */
+.elc-item__title {
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+/* Row buttons */
+.elc-item__actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+/* Position number */
+.elc-item__num {
+    flex: 0 0 auto;
+    min-width: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color2);
+}
+
+/* Candidate photo or initial */
+.elc-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color2);
+    background: var(--color3);
+    border-radius: 50%;
+}
+
+/* Avatar image fills the circle */
+.elc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Large avatar */
+.elc-avatar--lg {
+    width: 84px;
+    height: 84px;
+    font-size: 30px;
+}
+
+/* Candidate profile header */
+.elc-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* ---------- Ballot ---------- */
+
+/* Intro block */
+.elc-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+/* One position on the ballot */
+.elc-bpos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Position heading line */
+.elc-bpos__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Position title */
+.elc-bpos__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Selection rule for the position */
+.elc-bpos__rule {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Candidate choice card */
+.elc-cand {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* Selected candidate */
+.elc-cand:has(> .elc-cand__row input:checked) {
+    background: var(--color3);
+    border-color: var(--color2);
+}
+
+/* Candidate choice row */
+.elc-cand__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+/* Candidate name and office */
+.elc-cand__text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 2px;
+    min-width: 0;
+}
+
+/* Candidate name */
+.elc-cand__name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Candidate platform and credentials */
+.elc-cand__details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Detail heading inside a candidate card */
+.elc-cand__details h4 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+/* Abstain option */
+.elc-abstain {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Selected abstain option */
+.elc-abstain:has(input:checked) {
+    color: var(--text-primary);
+    background: var(--background);
+    border-color: var(--color2);
+}
+
+/* Review row */
+.elc-review {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Review position name */
+.elc-review__label {
+    font-weight: 600;
+}
+
+/* Review choice list */
+.elc-review__value {
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+/* Confirmation checkbox row */
+.elc-confirm-row {
+    margin-top: 16px;
+}
+
+/* Success state after voting */
+.elc-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 32px 16px;
+    text-align: center;
+}
+
+/* Success icon */
+.elc-success i {
+    font-size: 40px;
+    color: var(--success);
+}
+
+/* Success heading */
+.elc-success h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* ---------- Results ---------- */
+
+/* Result summary cards */
+.elc-result-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+/* Result block for one position */
+.elc-result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Result heading */
+.elc-result__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Result position title */
+.elc-result__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Bar rows */
+.elc-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* One bar row */
+.elc-bar-row {
+    display: grid;
+    grid-template-columns: minmax(100px, 240px) 1fr 100px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+/* Bar label */
+.elc-bar-row__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+/* Bar track */
+.elc-bar-row__track {
+    height: 12px;
+    overflow: hidden;
+    background: var(--background);
+    border-radius: 999px;
+}
+
+/* Bar fill (width is set inline from the data) */
+.elc-bar-row__fill {
+    display: block;
+    height: 100%;
+    background: var(--color2);
+    border-radius: 999px;
+}
+
+/* Winner bar */
+.elc-bar-row__fill--winner {
+    background: var(--success);
+}
+
+/* Tied bar */
+.elc-bar-row__fill--tied {
+    background: var(--warning);
+}
+
+/* Bar value */
+.elc-bar-row__value {
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+/* Winner or tie badge */
+.elc-badge {
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, var(--surface));
+    border-radius: 999px;
+}
+
+/* Tie badge */
+.elc-badge--tied {
+    color: color-mix(in srgb, var(--warning) 65%, var(--text-primary));
+    background: color-mix(in srgb, var(--warning) 18%, var(--surface));
+}
+
+/* ---------- Activity log ---------- */
+
+/* Timeline list */
+.elc-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0 0 0 18px;
+    list-style: none;
+    border-left: 2px solid var(--border-color);
+}
+
+/* Timeline entry */
+.elc-timeline__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+/* Timeline dot */
+.elc-timeline__item::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: -25px;
+    width: 10px;
+    height: 10px;
+    background: var(--color2);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+}
+
+/* Timeline time */
+.elc-timeline__time {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Toasts ---------- */
+
+/* Toast stack */
+.elc-toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Toast */
+.elc-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--surface);
+    background: var(--text-primary);
+    border-radius: 10px;
+}
+
+/* Success toast */
+.elc-toast--success {
+    background: var(--success);
+}
+
+/* Error toast */
+.elc-toast--error {
+    background: var(--danger);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    /* Facts use two columns */
+    .elc-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+    /* Compact page padding on phones */
+    .elc-page {
+        padding: 16px;
+    }
+
+    /* Stats use two columns */
+    .elc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Header action fills the width */
+    .elc-header .elc-btn {
+        width: 100%;
+    }
+
+    /* Filters stack */
+    .elc-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Filter controls fill the width */
+    .elc-toolbar .elc-select {
+        width: 100%;
+    }
+
+    /* Form, facts and result cards become a single column */
+    .elc-grid-2,
+    .elc-info,
+    .elc-result-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* Table turns into stacked cards */
+    .elc-table thead {
+        display: none;
+    }
+
+    /* Every table part becomes a block */
+    .elc-table,
+    .elc-table tbody,
+    .elc-table tr,
+    .elc-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* One card per row */
+    .elc-table tr {
+        padding: 8px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* First card needs no divider */
+    .elc-table tr:first-child {
+        border-top: 0;
+    }
+
+    /* Label on the left, value on the right */
+    .elc-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        border-top: 0;
+        box-sizing: border-box;
+    }
+
+    /* Column name pulled from data-label */
+    .elc-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 90px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    /* Title cell uses the full width */
+    .elc-cell-title {
+        min-width: 0;
+        max-width: none;
+        align-items: flex-end;
+    }
+
+    /* Actions cell keeps its buttons on the right */
+    .elc-table td.elc-col-actions {
+        justify-content: flex-end;
+    }
+
+    /* Modals use the full screen */
+    .elc-modal {
+        padding: 0;
+    }
+
+    /* Dialogs fill the viewport */
+    .elc-modal__dialog,
+    .elc-modal__dialog--wide {
+        max-width: 100%;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    /* Prompt dialog keeps its compact size */
+    .elc-modal__dialog--small {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    /* Prompt overlay stays centred with a gutter */
+    .elc-modal--top {
+        padding: 16px;
+    }
+
+    /* Footer buttons share the row */
+    .elc-modal__footer .elc-btn {
+        flex: 1 1 auto;
+    }
+
+    /* Rows wrap their buttons under the text */
+    .elc-item {
+        flex-wrap: wrap;
+    }
+
+    /* Row buttons align to the right under the text */
+    .elc-item__actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    /* Bar rows stack label above the bar */
+    .elc-bar-row {
+        grid-template-columns: 1fr 80px;
+    }
+
+    /* Label spans the first row */
+    .elc-bar-row__label {
+        grid-column: 1 / -1;
+    }
+
+    /* Pagination stacks */
+    .elc-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Pagination controls spread out */
+    .elc-pagination__controls {
+        justify-content: space-between;
+    }
+
+}
