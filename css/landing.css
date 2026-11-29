@@ -867,6 +867,39 @@ html::-webkit-scrollbar {
     color: var(--text-secondary);
 }
 
+/* ===== Landing page: burger menu patch =====
+   1. In css/style.css, DELETE the existing ".lp-nav__toggle:hover" rule
+      (it is re-added below, scoped to devices that really hover).
+   2. Paste everything below at the END of css/style.css. */
+
+/* Comfortable tap target, no double-tap zoom or grey flash on mobile */
+.lp-nav__toggle {
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover only on mouse devices, so it does not stay "stuck" after a tap */
+@media (hover: hover) {
+
+    .lp-nav__toggle:hover {
+        background: var(--color3);
+    }
+}
+
+@media (max-width: 960px) {
+
+    /* Dropdown scrolls when it is taller than the screen (landscape phones) */
+    .lp-nav__links {
+        max-height: calc(100svh - var(--header-height) - 16px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
 @media (max-width: 640px) {
     .lp-empty {
         padding: 36px 18px;
