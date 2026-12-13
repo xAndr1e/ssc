@@ -49,6 +49,7 @@ if (!function_exists('ssc_normalize_role')) {
                 'label' => 'Council Operations',
                 'items' => [
                     ['page' => 'officers.php',              'label' => 'Officers',             'icon' => 'fa-user-tie',          'roles' => $admin],
+                    ['page' => 'organization.php','label' => 'Organizations',       'icon' => 'fa-sitemap',           'roles' => $admin],
                     ['page' => 'elections.php',             'label' => 'Elections',            'icon' => 'fa-check-to-slot',     'roles' => $admin],
                     ['page' => 'events-and-activities.php', 'label' => 'Events & Activities',  'icon' => 'fa-calendar-days',     'roles' => $all],
                     ['page' => 'task-management.php',       'label' => 'Task Management',      'icon' => 'fa-list-check',        'roles' => $all],
