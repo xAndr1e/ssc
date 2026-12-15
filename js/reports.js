@@ -48,16 +48,19 @@
     var TONES = {
         success: [
             'active', 'approved', 'completed', 'present', 'published', 'reviewed',
-            'resolved', 'elected', 'on time', 'eligible', 'closed'
+            'resolved', 'elected', 'on time', 'eligible'
+        ],
+        info: [
+            'in progress', 'ongoing', 'upcoming', 'under review', 'awaiting response',
+            'submitted', 'open', 'reopened'
         ],
         warning: [
-            'pending', 'in progress', 'upcoming', 'late', 'under review', 'awaiting response',
-            'draft', 'submitted', 'ongoing', 'reopened', 'open', 'incomplete', 'excused',
-            'tie for the last seat', 'unpublished', 'low', 'medium', 'normal'
+            'pending', 'draft', 'late', 'incomplete', 'excused', 'unpublished',
+            'tie for the last seat', 'medium', 'high'
         ],
         danger: [
             'rejected', 'cancelled', 'absent', 'suspended', 'revision required', 'withdrawn',
-            'urgent', 'high', 'not elected'
+            'urgent', 'not elected'
         ]
     };
 
@@ -557,9 +560,9 @@
         return found;
     }
 
-    function cell(column, value) {
+    function cell(column, value, index) {
         var right = RIGHT_TYPES.indexOf(column.type) !== -1;
-        var classes = right ? 'rpt-cell-num' : 'rpt-cell-text';
+        var classes = (right ? 'rpt-cell-num' : 'rpt-cell-text') + (index === 0 ? ' rpt-cell-main' : '');
         var content;
 
         if (column.type === 'status' && value !== '—') {
@@ -569,7 +572,7 @@
         } else {
             content = value;
         }
-        return el('td', { 'class': classes }, content);
+        return el('td', { 'class': classes, 'data-label': column.label }, content);
     }
 
     function renderMeta(data) {
@@ -635,8 +638,8 @@
 
         data.rows.forEach(function (row) {
             var r = el('tr');
-            data.columns.forEach(function (c) {
-                r.append(cell(c, row[c.key]));
+            data.columns.forEach(function (c, i) {
+                r.append(cell(c, row[c.key], i));
             });
             body.append(r);
         });
