@@ -28,6 +28,7 @@
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/sidebar-menu.php';
 require_once __DIR__ . '/../models/Report.php';
+require_once __DIR__ . '/../models/ActivityLog.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     // Must match auth/guard.php and controllers/LoginController.php so the same session is read.
@@ -354,6 +355,7 @@ final class ReportController
         $sheet->getPageSetup()->setFitToWidth(1)->setFitToHeight(0);
         $sheet->getPageSetup()->setFitToPage(true);
 
+        ActivityLog::write('reports', 'export', null, 'Exported report "' . $data['title'] . '" to Excel.', $this->viewer['user_id'], $this->db);
         $this->startDownload('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', $this->fileName($data, 'xlsx'));
         (new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($ss))->save('php://output');
         exit;
@@ -480,6 +482,7 @@ final class ReportController
         $canvas->page_text(34, $ht - 30, $meta['body'] . ' – ' . $meta['title'], $font, 7, [0.35, 0.37, 0.44]);
         $canvas->page_text($w - 90, $ht - 30, 'Page {PAGE_NUM} of {PAGE_COUNT}', $font, 7, [0.35, 0.37, 0.44]);
 
+        ActivityLog::write('reports', 'export', null, 'Exported report "' . $data['title'] . '" to PDF.', $this->viewer['user_id'], $this->db);
         $this->startDownload('application/pdf', $this->fileName($data, 'pdf'));
         echo $pdf->output();
         exit;
