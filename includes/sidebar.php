@@ -5,9 +5,14 @@
  *
  * Expects session.php to have started the session and filled:
  *     $_SESSION['user'] = ['full_name' => '...', 'role' => 'superadmin|admin|staff'];
+ *
+ * CHANGE (notifications): the Notifications item is a <button> that opens the panel beside the sidebar
+ * instead of a link to a page. Its unread count comes from the database (ssc_notifications).
  */
 
 require_once __DIR__ . '/../config/sidebar-menu.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../models/Notification.php';
 
 $sscUser    = $_SESSION['user'] ?? [];
 $sscRole    = ssc_normalize_role($sscUser['role'] ?? '');
@@ -18,6 +23,18 @@ $sscInitialSrc = $sscName !== '' ? $sscName : 'U';
 $sscInitial    = function_exists('mb_substr')
     ? mb_strtoupper(mb_substr($sscInitialSrc, 0, 1))   // works with non-ASCII names
     : strtoupper(substr($sscInitialSrc, 0, 1));        // fallback if mbstring is disabled
+
+// Unread count for the signed-in user only. A missing table or database error must never break the page.
+$sscNotifUnread = 0;
+try {
+    $sscUid = (int) ($_SESSION['user_id'] ?? 0);
+    if ($sscUid > 0) {
+        $sscNotifUnread = (new Notification((new Database())->getConnection()))->countUnread($sscUid);
+    }
+} catch (Throwable $e) {
+    error_log('[sidebar] notification count failed: ' . $e->getMessage());
+}
+$sscNotifText = $sscNotifUnread > 99 ? '99+' : (string) $sscNotifUnread;
 
 $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 ?>
@@ -49,13 +66,30 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                         $isActive = ($item['page'] === $sscCurrent);
                     ?>
                         <li>
-                            <a class="ssc-sidebar__link<?= $isActive ? ' is-active' : '' ?>"
-                               href="portal.php?page=<?= $e(basename($item['page'], '.php')) ?>"
-                               data-tooltip="<?= $e($item['label']) ?>"
-                               <?= $isActive ? 'aria-current="page"' : '' ?>>
-                                <i class="fa-solid <?= $e($item['icon']) ?> ssc-sidebar__icon" aria-hidden="true"></i>
-                                <span class="ssc-sidebar__text"><?= $e($item['label']) ?></span>
-                            </a>
+                            <?php if ($item['page'] === 'notifications.php'): ?>
+                                <button type="button"
+                                        class="ssc-sidebar__link"
+                                        id="sscNotifBtn"
+                                        data-tooltip="<?= $e($item['label']) ?>"
+                                        aria-haspopup="dialog"
+                                        aria-expanded="false"
+                                        aria-controls="sscNotifPanel"
+                                        aria-label="<?= $e($item['label']) ?><?= $sscNotifUnread > 0 ? ', ' . $sscNotifUnread . ' unread' : '' ?>">
+                                    <i class="fa-solid <?= $e($item['icon']) ?> ssc-sidebar__icon" aria-hidden="true"></i>
+                                    <span class="ssc-sidebar__text"><?= $e($item['label']) ?></span>
+                                    <span class="ssc-notif-badge" id="sscNotifBadge"
+                                          data-count="<?= (int) $sscNotifUnread ?>"
+                                          <?= $sscNotifUnread > 0 ? '' : 'hidden' ?>><?= $e($sscNotifText) ?></span>
+                                </button>
+                            <?php else: ?>
+                                <a class="ssc-sidebar__link<?= $isActive ? ' is-active' : '' ?>"
+                                   href="portal.php?page=<?= $e(basename($item['page'], '.php')) ?>"
+                                   data-tooltip="<?= $e($item['label']) ?>"
+                                   <?= $isActive ? 'aria-current="page"' : '' ?>>
+                                    <i class="fa-solid <?= $e($item['icon']) ?> ssc-sidebar__icon" aria-hidden="true"></i>
+                                    <span class="ssc-sidebar__text"><?= $e($item['label']) ?></span>
+                                </a>
+                            <?php endif; ?>
                         </li>
                     <?php endforeach; ?>
                 </ul>

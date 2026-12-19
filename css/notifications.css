@@ -1,0 +1,375 @@
+/* ==========================================================
+   css/notifications.css   (prefix: ssc-notif)
+   Requires css/token.css and css/sidebar.css loaded first.
+   Colors come from tokens only.
+   The panel opens BESIDE the sidebar: its left edge is --ssc-notif-left,
+   set by js/notifications.js from the sidebar's real right edge
+   (252px open, 72px collapsed, 0 on mobile).
+   ========================================================== */
+
+:root {
+    --ssc-notif-left: var(--sidebar-width);
+    --ssc-notif-width: 400px;
+}
+
+/* ---------- Sidebar bell item + badge ---------- */
+button.ssc-sidebar__link {
+    position: relative;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ssc-sidebar__link.is-panel-open {
+    background: var(--color2);
+    color: var(--surface);
+}
+
+.ssc-notif-badge {
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--color1);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.ssc-notif-badge[hidden] { display: none; }
+
+html.ssc-sidebar-collapsed .ssc-notif-badge {
+    position: absolute;
+    top: 3px;
+    right: 8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 0.62rem;
+    line-height: 16px;
+}
+
+/* ---------- Topbar burger dot (mobile only: the sidebar is hidden there) ---------- */
+.ssc-topbar__burger { position: relative; }
+
+.ssc-notif-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--accent);
+    display: none;
+}
+
+/* ---------- Backdrop (transparent: the page stays visible; click outside closes) ---------- */
+.ssc-notif-backdrop {
+    position: fixed;
+    inset: 0 0 0 var(--ssc-notif-left);
+    z-index: 940;
+    background: transparent;
+}
+
+.ssc-notif-backdrop[hidden] { display: none; }
+
+/* ---------- Panel ---------- */
+.ssc-notif {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: var(--ssc-notif-left);
+    z-index: 950;
+    width: min(var(--ssc-notif-width), calc(100vw - var(--ssc-notif-left) - 16px));
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    color: var(--text-primary);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 8px 0 28px color-mix(in srgb, var(--color1) 12%, transparent);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.ssc-notif.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+}
+
+/* ---------- Header ---------- */
+.ssc-notif__head {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: var(--header-height);
+    padding: 16px 20px 8px;
+}
+
+.ssc-notif__title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.ssc-notif__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color1);
+}
+
+.ssc-notif__count {
+    min-width: 22px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color3);
+    color: var(--color1);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.ssc-notif__count[hidden] { display: none; }
+
+.ssc-notif__head-actions { display: flex; align-items: center; gap: 6px; }
+
+.ssc-notif__link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color2);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ssc-notif__link-btn:hover,
+.ssc-notif__link-btn:focus-visible { background: var(--color3); outline: none; }
+.ssc-notif__link-btn[hidden] { display: none; }
+
+.ssc-notif__close {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.ssc-notif__close:hover,
+.ssc-notif__close:focus-visible { background: var(--color3); color: var(--color1); outline: none; }
+
+/* ---------- Filter pills ---------- */
+.ssc-notif__filters {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    padding: 4px 20px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ssc-notif__filters::-webkit-scrollbar { display: none; }
+
+.ssc-notif__pill {
+    flex-shrink: 0;
+    padding: 7px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ssc-notif__pill:hover,
+.ssc-notif__pill:focus-visible { background: var(--color3); outline: none; }
+
+.ssc-notif__pill.is-active {
+    background: var(--color1);
+    border-color: var(--color1);
+    color: var(--surface);
+}
+
+/* ---------- Body / list ---------- */
+.ssc-notif__body {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-top: 1px solid var(--border-color);
+    scrollbar-width: thin;
+    outline: none;
+}
+
+.ssc-notif__list { list-style: none; margin: 0; padding: 0 0 12px; }
+
+.ssc-notif-group {
+    padding: 16px 20px 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.ssc-notif-group + .ssc-notif-row { margin-top: 0; }
+.ssc-notif-row + .ssc-notif-group { border-top: 1px solid var(--border-color); margin-top: 8px; }
+
+.ssc-notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 20px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ssc-notif-item:hover,
+.ssc-notif-item:focus-visible { background: var(--background); outline: none; }
+
+.ssc-notif-item.is-unread { background: color-mix(in srgb, var(--color3) 42%, var(--surface)); }
+.ssc-notif-item.is-unread:hover,
+.ssc-notif-item.is-unread:focus-visible { background: var(--color3); }
+.ssc-notif-item.is-busy { opacity: 0.6; pointer-events: none; }
+
+.ssc-notif-item__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color3);
+    color: var(--color1);
+    font-size: 1rem;
+}
+
+.ssc-notif-item__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.ssc-notif-item__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.ssc-notif-item__msg {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.ssc-notif-item__meta { font-size: 0.75rem; color: var(--text-secondary); }
+
+.ssc-notif-item__dot {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--color2);
+}
+
+/* ---------- Empty / error / loading ---------- */
+.ssc-notif__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 56px 28px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.ssc-notif__state[hidden] { display: none; }
+.ssc-notif__state i { font-size: 2.2rem; color: var(--text-muted); margin-bottom: 6px; }
+.ssc-notif__state strong { color: var(--text-primary); font-size: 1rem; }
+.ssc-notif__state span { font-size: 0.85rem; }
+
+.ssc-notif__loading { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; }
+.ssc-notif__loading[hidden] { display: none; }
+
+.ssc-notif__loading span {
+    height: 44px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--background), var(--color3), var(--background));
+    background-size: 200% 100%;
+    animation: ssc-notif-shimmer 1.2s linear infinite;
+}
+
+@keyframes ssc-notif-shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+/* ---------- Inline notice (record unavailable, errors) ---------- */
+.ssc-notif__notice {
+    flex-shrink: 0;
+    margin: 0 16px 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--text-primary);
+    color: var(--surface);
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+.ssc-notif__notice[hidden] { display: none; }
+
+/* ---------- Mobile / tablet: the sidebar is off-canvas, so the panel fills the viewport ---------- */
+@media (max-width: 991px) {
+    :root { --ssc-notif-left: 0px; }
+
+    .ssc-notif {
+        left: 0;
+        width: 100vw;
+        z-index: 1001;
+        border-right: 0;
+    }
+
+    .ssc-notif-backdrop { display: none; }
+
+    .ssc-notif-dot:not([hidden]) { display: block; }
+
+    html.ssc-sidebar-collapsed .ssc-notif-badge {
+        position: static;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        font-size: 0.7rem;
+        line-height: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ssc-notif { transition: none; }
+    .ssc-notif__loading span { animation: none; }
+}
