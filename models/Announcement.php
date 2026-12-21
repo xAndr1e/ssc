@@ -7,11 +7,18 @@
 class Announcement
 {
     /** Shared visibility rule: published, schedule arrived, not expired, active category. */
-    private const VISIBLE = "a.status = 'published'
+    private const VISIBLE_BASE = "a.status = 'published'
         AND (a.publish_at IS NULL OR a.publish_at <= NOW())
         AND (a.expires_at IS NULL OR a.expires_at > NOW())
-        AND c.status = 'active'
+        AND c.status = 'active'";
+
+    /** Portal rule (unchanged): public and officer-only announcements. */
+    private const VISIBLE = self::VISIBLE_BASE . "
         AND a.visibility IN ('public','officers')";
+
+    /** Public website rule: same as above, but never officer-only announcements. */
+    private const VISIBLE_PUBLIC = self::VISIBLE_BASE . "
+        AND a.visibility = 'public'";
 
     private const LIST_COLS = "a.announcement_id, a.title, a.slug, a.summary, a.cover_image, a.location,
         a.event_date, a.is_featured, c.category_id, c.category_name,
@@ -42,6 +49,19 @@ class Announcement
             "SELECT " . self::LIST_COLS . " " . self::FROM . "
              WHERE " . self::VISIBLE . " AND a.is_featured = 1
              ORDER BY display_date DESC LIMIT :lim"
+        );
+        $st->bindValue(':lim', $limit, PDO::PARAM_INT);
+        $st->execute();
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** Public website: newest announcements and news that anyone may read. */
+    public function getLatestPublic(int $limit = 3): array
+    {
+        $st = $this->db->prepare(
+            "SELECT " . self::LIST_COLS . " " . self::FROM . "
+             WHERE " . self::VISIBLE_PUBLIC . "
+             ORDER BY display_date DESC, a.announcement_id DESC LIMIT :lim"
         );
         $st->bindValue(':lim', $limit, PDO::PARAM_INT);
         $st->execute();

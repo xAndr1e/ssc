@@ -5,8 +5,34 @@
  *
  * Plain markup: school info is written directly in the HTML; icons are Font Awesome (fa-).
  * Styles: css/style.css (classes prefixed "lp-", page wrapped in .lp).
- * Officers, announcements and events show an empty message until they are connected to their tables.
+ * Officers, announcements and events come from the database (published, public records only)
+ * and fall back to an empty message when there is nothing to show.
+ * No login is needed: this page never loads auth/guard.php.
  */
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/models/Officer.php';
+require_once __DIR__ . '/models/Announcement.php';
+require_once __DIR__ . '/models/Event.php';
+require_once __DIR__ . '/models/Organization.php';
+require_once __DIR__ . '/includes/public-helpers.php';
+
+$landingOfficers      = [];
+$landingAnnouncements = [];
+$landingEvents        = [];
+
+try {
+    $pdo    = (new Database())->getConnection();
+    $termId = (new Organization($pdo))->currentTermId();   // active academic term
+
+    $landingOfficers      = array_slice((new Officer($pdo))->published($termId), 0, 8);
+    $landingAnnouncements = (new Announcement($pdo))->getLatestPublic(3);
+
+    // Soonest first: listEvents() returns newest first, so take a page and reverse it.
+    $upcoming       = (new EventModel($pdo))->listEvents(['date_filter' => 'upcoming'], 1, 50, true);
+    $landingEvents  = array_slice(array_reverse($upcoming['events']), 0, 3);
+} catch (Throwable $e) {
+    error_log('SSC landing: ' . $e->getMessage());   // visitors just see the empty messages
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -120,13 +146,35 @@
                         <h2 class="lp-head__title">Elected Officers</h2>
                         <p class="lp-head__desc">Meet the students you elected to represent you this school year.</p>
                     </div>
+                    <a class="lp-link" href="site.php?page=officers">View all officers</a>
                 </div>
 
-                <!-- When connected to the officers table, show the officer cards here and remove the empty message when there are rows -->
-                <div class="lp-empty">
-                    <i class="lp-icon lp-empty__icon fa-solid fa-users" aria-hidden="true"></i>
-                    <p class="lp-empty__text">There are no officers to display.</p>
-                </div>
+                <?php if ($landingOfficers): ?>
+                    <div class="lp-grid lp-grid--officers">
+                        <?php foreach ($landingOfficers as $o): ?>
+                            <?php $photo = ssc_public_image($o['photo_path'] ?? null); ?>
+                            <article class="lp-card lp-officer">
+                                <div class="lp-media lp-media--portrait">
+                                    <span class="lp-media__ph">
+                                        <span class="lp-media__ph-text"><?= ssc_e(ssc_initials($o['full_name'])) ?></span>
+                                    </span>
+                                    <?php if ($photo): ?>
+                                        <img class="lp-media__img" src="<?= ssc_e($photo) ?>" alt="Photo of <?= ssc_e($o['full_name']) ?>" loading="lazy" onerror="this.remove()">
+                                    <?php endif; ?>
+                                </div>
+                                <div class="lp-officer__body">
+                                    <h3 class="lp-officer__name"><?= ssc_e($o['full_name']) ?></h3>
+                                    <p class="lp-officer__role"><?= ssc_e($o['position_name']) ?></p>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                <?php else: ?>
+                    <div class="lp-empty">
+                        <i class="lp-icon lp-empty__icon fa-solid fa-users" aria-hidden="true"></i>
+                        <p class="lp-empty__text">There are no officers to display.</p>
+                    </div>
+                <?php endif; ?>
             </div>
         </section>
 
@@ -140,11 +188,35 @@
                     </div>
                 </div>
 
-                <!-- When connected to the announcements table, show the announcement cards here and remove the empty message when there are rows -->
-                <div class="lp-empty">
-                    <i class="lp-icon lp-empty__icon fa-solid fa-newspaper" aria-hidden="true"></i>
-                    <p class="lp-empty__text">There are no announcements to display.</p>
-                </div>
+                <?php if ($landingAnnouncements): ?>
+                    <div class="lp-grid lp-grid--posts">
+                        <?php foreach ($landingAnnouncements as $a): ?>
+                            <?php $cover = ssc_public_image($a['cover_image'] ?? null); ?>
+                            <article class="lp-card lp-post">
+                                <div class="lp-media lp-media--wide">
+                                    <span class="lp-media__ph">
+                                        <i class="lp-icon fa-regular fa-image" aria-hidden="true"></i>
+                                    </span>
+                                    <?php if ($cover): ?>
+                                        <img class="lp-media__img" src="<?= ssc_e($cover) ?>" alt="" loading="lazy" onerror="this.remove()">
+                                    <?php endif; ?>
+                                </div>
+                                <div class="lp-post__body">
+                                    <span class="lp-post__date">
+                                        <?= ssc_e(ssc_date($a['display_date'])) ?> &middot; <?= ssc_e($a['category_name']) ?>
+                                    </span>
+                                    <h3 class="lp-post__title"><?= ssc_e($a['title']) ?></h3>
+                                    <p class="lp-post__text"><?= ssc_e(ssc_excerpt($a['summary'], 160)) ?></p>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                <?php else: ?>
+                    <div class="lp-empty">
+                        <i class="lp-icon lp-empty__icon fa-solid fa-newspaper" aria-hidden="true"></i>
+                        <p class="lp-empty__text">There are no announcements to display.</p>
+                    </div>
+                <?php endif; ?>
             </div>
         </section>
 
@@ -158,11 +230,43 @@
                     </div>
                 </div>
 
-                <!-- When connected to the events table, show the event cards here and remove the empty message when there are rows -->
-                <div class="lp-empty">
-                    <i class="lp-icon lp-empty__icon fa-solid fa-calendar-days" aria-hidden="true"></i>
-                    <p class="lp-empty__text">There are no events to display.</p>
-                </div>
+                <?php if ($landingEvents): ?>
+                    <div class="lp-grid lp-grid--posts">
+                        <?php foreach ($landingEvents as $ev): ?>
+                            <?php $poster = ssc_public_image($ev['poster_path'] ?? null); ?>
+                            <article class="lp-card lp-post">
+                                <div class="lp-media lp-media--wide">
+                                    <span class="lp-media__ph">
+                                        <i class="lp-icon fa-regular fa-image" aria-hidden="true"></i>
+                                    </span>
+                                    <?php if ($poster): ?>
+                                        <img class="lp-media__img" src="<?= ssc_e($poster) ?>" alt="" loading="lazy" onerror="this.remove()">
+                                    <?php endif; ?>
+                                </div>
+                                <div class="lp-post__body">
+                                    <span class="lp-post__date"><?= ssc_e($ev['category_name'] ?? 'Event') ?></span>
+                                    <h3 class="lp-post__title"><?= ssc_e($ev['event_title']) ?></h3>
+                                    <ul class="lp-meta">
+                                        <li class="lp-meta__item">
+                                            <i class="lp-icon fa-solid fa-calendar-days" aria-hidden="true"></i>
+                                            <span><?= ssc_e(ssc_event_when($ev)) ?></span>
+                                        </li>
+                                        <li class="lp-meta__item">
+                                            <i class="lp-icon fa-solid fa-location-dot" aria-hidden="true"></i>
+                                            <span><?= ssc_e($ev['venue']) ?></span>
+                                        </li>
+                                    </ul>
+                                    <p class="lp-post__text"><?= ssc_e(ssc_excerpt($ev['event_description'], 140)) ?></p>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                <?php else: ?>
+                    <div class="lp-empty">
+                        <i class="lp-icon lp-empty__icon fa-solid fa-calendar-days" aria-hidden="true"></i>
+                        <p class="lp-empty__text">There are no events to display.</p>
+                    </div>
+                <?php endif; ?>
             </div>
         </section>
 
@@ -178,7 +282,7 @@
 
                 <div class="lp-grid lp-grid--quick">
 
-                    <a class="lp-card lp-quick" href="#officers">
+                    <a class="lp-card lp-quick" href="site.php?page=officers">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-users" aria-hidden="true"></i>
                         </span>
@@ -277,6 +381,7 @@
                     <li><a class="lp-footer__link" href="#home">Home</a></li>
                     <li><a class="lp-footer__link" href="#about">About</a></li>
                     <li><a class="lp-footer__link" href="#officers">Elected Officers</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=organizations">Organizations</a></li>
                     <li><a class="lp-footer__link" href="#announcements">Announcements</a></li>
                     <li><a class="lp-footer__link" href="#events">Events</a></li>
                     <li><a class="lp-footer__link" href="#quick-access">Quick Access</a></li>
