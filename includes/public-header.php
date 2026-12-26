@@ -51,8 +51,8 @@ $activePage = $activePage ?? '';
                 <a class="lp-nav__item" href="index.php#home">Home</a>
                 <a class="lp-nav__item" href="index.php#about">About</a>
                 <a class="lp-nav__item" href="site.php?page=officers"<?= $activePage === 'officers' ? ' aria-current="page"' : '' ?>>Officers</a>
-                <a class="lp-nav__item" href="index.php#announcements">Announcements</a>
-                <a class="lp-nav__item" href="index.php#events">Events</a>
+                <a class="lp-nav__item" href="site.php?page=announcements"<?= in_array($activePage, ['announcements', 'announcement'], true) ? ' aria-current="page"' : '' ?>>Announcements</a>
+                <a class="lp-nav__item" href="site.php?page=events"<?= in_array($activePage, ['events', 'event'], true) ? ' aria-current="page"' : '' ?>>Events</a>
                 <a class="lp-nav__item" href="index.php#contact">Contact</a>
                 <a class="lp-btn lp-btn--primary lp-nav__login" href="public/login.php">Login</a>
             </nav>

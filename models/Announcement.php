@@ -69,9 +69,9 @@ class Announcement
     }
 
     /** @return array{0: array, 1: int} [rows, totalMatching] */
-    public function getList(int $categoryId, string $search, int $page, int $perPage): array
+    public function getList(int $categoryId, string $search, int $page, int $perPage, bool $publicOnly = false): array
     {
-        $where  = self::VISIBLE;
+        $where  = $publicOnly ? self::VISIBLE_PUBLIC : self::VISIBLE;
         $params = [];
 
         if ($categoryId > 0) {
@@ -104,12 +104,12 @@ class Announcement
         return [$st->fetchAll(PDO::FETCH_ASSOC), $total];
     }
 
-    public function findVisibleBySlug(string $slug): ?array
+    public function findVisibleBySlug(string $slug, bool $publicOnly = false): ?array
     {
         $st = $this->db->prepare(
             "SELECT a.*, c.category_name, COALESCE(a.publish_at, a.created_at) AS display_date
              " . self::FROM . "
-             WHERE a.slug = :slug AND " . self::VISIBLE . " LIMIT 1"
+             WHERE a.slug = :slug AND " . ($publicOnly ? self::VISIBLE_PUBLIC : self::VISIBLE) . " LIMIT 1"
         );
         $st->execute([':slug' => $slug]);
         return $st->fetch(PDO::FETCH_ASSOC) ?: null;

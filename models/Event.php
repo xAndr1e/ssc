@@ -117,6 +117,9 @@ class EventModel
 
         if ($publishedOnly) {
             $where[] = "e.event_status = 'published'";
+        } elseif (!empty($f['public_only'])) {
+            // Public website: published and completed events (never drafts or cancelled ones).
+            $where[] = "e.event_status IN ('published','completed')";
         }
 
         $search = trim((string) ($f['search'] ?? ''));
@@ -150,6 +153,9 @@ class EventModel
             case 'upcoming':
                 $where[] = 'e.start_date >= CURDATE()';
                 break;
+            case 'current':   // not finished yet: upcoming and ongoing
+                $where[] = 'e.end_date >= CURDATE()';
+                break;
             case 'past':
                 $where[] = 'e.end_date < CURDATE()';
                 break;
@@ -180,6 +186,8 @@ class EventModel
         $page       = min(max(1, $page), $totalPages);
         $offset     = ($page - 1) * $perPage;
 
+        $dir = ((string) ($filters['sort'] ?? '') === 'asc') ? 'ASC' : 'DESC';   // 'asc' = soonest first
+
         $sql = "SELECT e.event_id, e.event_title, e.event_description, e.category_id, e.term_id,
                        e.venue, e.start_date, e.start_time, e.end_date, e.end_time,
                        e.poster_path, e.event_status, e.created_by,
@@ -189,7 +197,7 @@ class EventModel
                 LEFT JOIN ssc_event_categories c ON c.category_id = e.category_id
                 LEFT JOIN ssc_terms t ON t.term_id = e.term_id
                 WHERE $where
-                ORDER BY e.start_date DESC, e.start_time DESC, e.event_id DESC
+                ORDER BY e.start_date $dir, e.start_time $dir, e.event_id $dir
                 LIMIT :limit OFFSET :offset";
 
         $stmt = $this->db->prepare($sql);

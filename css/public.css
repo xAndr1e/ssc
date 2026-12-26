@@ -177,6 +177,456 @@
     margin: 32px 0 0;
 }
 
+/* ---------- Title links inside cards ---------- */
+.pub-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pub-title-link:hover {
+    color: var(--color2);
+}
+
+/* ---------- Tabs (events) ---------- */
+.pub-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.pub-tabs__tab {
+    padding: 8px 18px;
+    font-weight: 600;
+    color: var(--color2);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+}
+
+.pub-tabs__tab:hover {
+    border-color: var(--color2);
+}
+
+.pub-tabs__tab.is-active {
+    color: var(--surface);
+    background: var(--color2);
+    border-color: var(--color2);
+}
+
+/* ---------- Pagination ---------- */
+.pub-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.pub-pager__link {
+    min-width: 40px;
+    padding: 8px 14px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color2);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+a.pub-pager__link:hover {
+    border-color: var(--color2);
+}
+
+.pub-pager__link--current {
+    color: var(--surface);
+    background: var(--color2);
+    border-color: var(--color2);
+}
+
+/* ---------- Article (announcement and event details) ---------- */
+.pub-article {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 820px;
+}
+
+.pub-article__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.pub-article__head .lp-head__title {
+    margin: 0;
+}
+
+.pub-article__date {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--text-secondary);
+}
+
+.pub-article__cover {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.pub-article__meta {
+    margin: 0;
+}
+
+.pub-article__lead {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.pub-article__body {
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+/* ---------- Attachments ---------- */
+.pub-files {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pub-files__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.pub-files__name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--text-primary);
+}
+
+.pub-files__size {
+    font-size: .85rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Event program ---------- */
+.pub-program {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pub-program__item {
+    display: grid;
+    gap: 4px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.pub-program__time {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--color2);
+}
+
+.pub-program__title {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.pub-program__text {
+    font-size: .92rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Document library ---------- */
+.pub-docs {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pub-doc {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 22px;
+}
+
+.pub-doc__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    color: var(--color1);
+    background: var(--color3);
+    border-radius: 12px;
+}
+
+.pub-doc__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.pub-doc__title {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.pub-doc__text {
+    margin: 0 0 8px;
+    font-size: .94rem;
+    color: var(--text-secondary);
+}
+
+.pub-doc__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: 0;
+    font-size: .85rem;
+    color: var(--text-muted);
+}
+
+.pub-doc__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+/* ---------- Lists, chips and notes (information pages) ---------- */
+.pub-list {
+    display: grid;
+    gap: 10px;
+    max-width: 75ch;
+    margin: 0 0 32px;
+    padding-left: 22px;
+    color: var(--text-secondary);
+}
+
+.pub-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+.pub-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 32px;
+    padding: 18px 22px;
+    background: var(--color3);
+    border-radius: 14px;
+}
+
+.pub-note__text {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color1);
+}
+
+/* ---------- Numbered steps ---------- */
+.pub-steps {
+    display: grid;
+    gap: 14px;
+    max-width: 75ch;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+    counter-reset: pub-step;
+}
+
+.pub-steps__item {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 16px 20px 16px 64px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    counter-increment: pub-step;
+}
+
+.pub-steps__item::before {
+    content: counter(pub-step);
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-weight: 700;
+    color: var(--surface);
+    background: var(--color2);
+    border-radius: 50%;
+}
+
+.pub-steps__title {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.pub-steps__text {
+    font-size: .94rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- Election positions and candidates ---------- */
+.pub-position {
+    margin-bottom: 36px;
+}
+
+.pub-position__title {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.pub-position__text {
+    max-width: 75ch;
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+}
+
+.pub-candidate {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+}
+
+.pub-candidate__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 6px;
+}
+
+.pub-candidate__photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    background: var(--color3);
+    border-radius: 50%;
+}
+
+.pub-candidate__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pub-candidate__initials {
+    font-weight: 700;
+    color: var(--color1);
+}
+
+.pub-candidate__label {
+    margin: 0;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--color2);
+}
+
+.pub-candidate__text {
+    margin: 0;
+    font-size: .94rem;
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+/* ---------- Results table ---------- */
+.pub-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.pub-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pub-table th,
+.pub-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pub-table th {
+    font-size: .85rem;
+    color: var(--text-secondary);
+}
+
+.pub-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pub-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--color1);
+    background: var(--color3);
+    border-radius: 999px;
+}
+
+.pub-badge--win {
+    color: var(--surface);
+    background: var(--success);
+}
+
 /* ---------- Message page ---------- */
 .pub-notice__title {
     margin: 0;
@@ -199,5 +649,18 @@
 
     .pub-filters__actions {
         justify-content: space-between;
+    }
+
+    .pub-doc {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pub-doc__actions {
+        flex-wrap: wrap;
+    }
+
+    .pub-files__item {
+        flex-wrap: wrap;
     }
 }

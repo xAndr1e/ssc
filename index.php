@@ -27,9 +27,10 @@ try {
     $landingOfficers      = array_slice((new Officer($pdo))->published($termId), 0, 8);
     $landingAnnouncements = (new Announcement($pdo))->getLatestPublic(3);
 
-    // Soonest first: listEvents() returns newest first, so take a page and reverse it.
-    $upcoming       = (new EventModel($pdo))->listEvents(['date_filter' => 'upcoming'], 1, 50, true);
-    $landingEvents  = array_slice(array_reverse($upcoming['events']), 0, 3);
+    $upcoming       = (new EventModel($pdo))->listEvents(
+        ['public_only' => 1, 'date_filter' => 'current', 'sort' => 'asc'], 1, 3, false   // soonest first
+    );
+    $landingEvents  = $upcoming['events'];
 } catch (Throwable $e) {
     error_log('SSC landing: ' . $e->getMessage());   // visitors just see the empty messages
 }
@@ -186,6 +187,7 @@ try {
                         <h2 class="lp-head__title">Latest Announcements</h2>
                         <p class="lp-head__desc">Official updates and notices from the Supreme Student Council.</p>
                     </div>
+                    <a class="lp-link" href="site.php?page=announcements">View all announcements</a>
                 </div>
 
                 <?php if ($landingAnnouncements): ?>
@@ -207,6 +209,7 @@ try {
                                     </span>
                                     <h3 class="lp-post__title"><?= ssc_e($a['title']) ?></h3>
                                     <p class="lp-post__text"><?= ssc_e(ssc_excerpt($a['summary'], 160)) ?></p>
+                                    <a class="lp-link lp-post__more" href="site.php?page=announcement&amp;slug=<?= rawurlencode($a['slug']) ?>">Read more</a>
                                 </div>
                             </article>
                         <?php endforeach; ?>
@@ -228,6 +231,7 @@ try {
                         <h2 class="lp-head__title">Upcoming Events and Activities</h2>
                         <p class="lp-head__desc">Activities organized or supported by the SSC. Mark your calendar and join in.</p>
                     </div>
+                    <a class="lp-link" href="site.php?page=events">View all events</a>
                 </div>
 
                 <?php if ($landingEvents): ?>
@@ -257,6 +261,7 @@ try {
                                         </li>
                                     </ul>
                                     <p class="lp-post__text"><?= ssc_e(ssc_excerpt($ev['event_description'], 140)) ?></p>
+                                    <a class="lp-link lp-post__more" href="site.php?page=event&amp;id=<?= (int) $ev['event_id'] ?>">View details</a>
                                 </div>
                             </article>
                         <?php endforeach; ?>
@@ -289,49 +294,49 @@ try {
                         <span class="lp-quick__label">Officer Directory</span>
                     </a>
 
-                    <a class="lp-card lp-quick" href="#announcements">
+                    <a class="lp-card lp-quick" href="site.php?page=announcements">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-newspaper" aria-hidden="true"></i>
                         </span>
                         <span class="lp-quick__label">Announcements and News</span>
                     </a>
 
-                    <a class="lp-card lp-quick" href="#events">
+                    <a class="lp-card lp-quick" href="site.php?page=events">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-calendar-days" aria-hidden="true"></i>
                         </span>
                         <span class="lp-quick__label">Events and Activities</span>
                     </a>
 
-                    <a class="lp-card lp-quick" href="#">
+                    <a class="lp-card lp-quick" href="site.php?page=documents">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-file-lines" aria-hidden="true"></i>
                         </span>
                         <span class="lp-quick__label">Official SSC Documents</span>
                     </a>
 
-                    <a class="lp-card lp-quick" href="#">
+                    <a class="lp-card lp-quick" href="site.php?page=elections">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-check-to-slot" aria-hidden="true"></i>
                         </span>
                         <span class="lp-quick__label">Online Voting</span>
                     </a>
 
-                    <a class="lp-card lp-quick" href="#">
+                    <a class="lp-card lp-quick" href="site.php?page=permits">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-clipboard-check" aria-hidden="true"></i>
                         </span>
                         <span class="lp-quick__label">Activity Permit Requests</span>
                     </a>
 
-                    <a class="lp-card lp-quick" href="#">
+                    <a class="lp-card lp-quick" href="site.php?page=concerns">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-comments" aria-hidden="true"></i>
                         </span>
                         <span class="lp-quick__label">Student Concerns and Grievances</span>
                     </a>
 
-                    <a class="lp-card lp-quick" href="#">
+                    <a class="lp-card lp-quick" href="site.php?page=surveys">
                         <span class="lp-quick__icon">
                             <i class="lp-icon fa-solid fa-chart-line" aria-hidden="true"></i>
                         </span>
@@ -382,6 +387,11 @@ try {
                     <li><a class="lp-footer__link" href="#about">About</a></li>
                     <li><a class="lp-footer__link" href="#officers">Elected Officers</a></li>
                     <li><a class="lp-footer__link" href="site.php?page=organizations">Organizations</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=documents">Documents</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=elections">Elections</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=permits">Activity Permits</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=concerns">Student Concerns</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=surveys">Surveys</a></li>
                     <li><a class="lp-footer__link" href="#announcements">Announcements</a></li>
                     <li><a class="lp-footer__link" href="#events">Events</a></li>
                     <li><a class="lp-footer__link" href="#quick-access">Quick Access</a></li>

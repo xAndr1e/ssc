@@ -1113,4 +1113,61 @@ class ElectionModel
             'turnout'  => $eligible > 0 ? round($voted / $eligible * 100, 1) : 0.0,
         ];
     }
+
+    /* ------------------------------------------------------------------
+     * Public website (no viewer): published elections only
+     * Never draft or cancelled elections, and nothing about voters, creators or pending candidates.
+     * ---------------------------------------------------------------- */
+
+    private const PUBLIC_STATUSES = "('upcoming', 'ongoing', 'closed', 'completed')";
+
+    private function publicSelect(): string
+    {
+        return "e.election_id, e.election_title, e.election_description, e.election_type,
+                e.start_datetime, e.end_datetime, e.status, e.results_published_at, t.term_name,
+                (SELECT COUNT(*) FROM ssc_election_positions pc WHERE pc.election_id = e.election_id) AS position_count,
+                (SELECT COUNT(*) FROM ssc_election_candidates ca
+                  WHERE ca.election_id = e.election_id AND ca.status = 'approved') AS candidate_count,
+                " . self::OPEN_SQL . " AS voting_open";
+    }
+
+    public function listPublic(int $page, int $perPage): array
+    {
+        $where = 'e.status IN ' . self::PUBLIC_STATUSES;
+        $total = (int) $this->db->query("SELECT COUNT(*) FROM ssc_elections e WHERE $where")->fetchColumn();
+
+        $totalPages = max(1, (int) ceil($total / $perPage));
+        $page       = min(max(1, $page), $totalPages);
+
+        $stmt = $this->db->prepare(
+            "SELECT " . $this->publicSelect() . "
+             FROM ssc_elections e
+             LEFT JOIN ssc_terms t ON t.term_id = e.academic_term_id
+             WHERE $where
+             ORDER BY e.start_datetime DESC, e.election_id DESC
+             LIMIT :limit OFFSET :offset"
+        );
+        $stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', ($page - 1) * $perPage, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return [
+            'elections'   => $stmt->fetchAll(PDO::FETCH_ASSOC),
+            'page'        => $page,
+            'total'       => $total,
+            'total_pages' => $totalPages,
+        ];
+    }
+
+    public function getPublic(int $id): ?array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT " . $this->publicSelect() . "
+             FROM ssc_elections e
+             LEFT JOIN ssc_terms t ON t.term_id = e.academic_term_id
+             WHERE e.election_id = :id AND e.status IN " . self::PUBLIC_STATUSES
+        );
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
 }

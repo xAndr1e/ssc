@@ -36,8 +36,13 @@
                     <li><a class="lp-footer__link" href="index.php#about">About</a></li>
                     <li><a class="lp-footer__link" href="site.php?page=officers">Elected Officers</a></li>
                     <li><a class="lp-footer__link" href="site.php?page=organizations">Organizations</a></li>
-                    <li><a class="lp-footer__link" href="index.php#announcements">Announcements</a></li>
-                    <li><a class="lp-footer__link" href="index.php#events">Events</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=announcements">Announcements</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=events">Events</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=documents">Documents</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=elections">Elections</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=permits">Activity Permits</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=concerns">Student Concerns</a></li>
+                    <li><a class="lp-footer__link" href="site.php?page=surveys">Surveys</a></li>
                     <li><a class="lp-footer__link" href="index.php#quick-access">Quick Access</a></li>
                     <li><a class="lp-footer__link" href="public/login.php">Login</a></li>
                 </ul>
